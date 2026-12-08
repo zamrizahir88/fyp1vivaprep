@@ -3,6 +3,9 @@
   'use strict';
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const params = new URLSearchParams(location.search);
+  const EMBED = params.has('embed');
+  if (EMBED) document.body.classList.add('embed');
   const stage = $('#stage');
   const slides = $$('.slide', stage);
   let cur = 0;
@@ -42,6 +45,9 @@
 
   /* ---------- navigation ---------- */
   function steps(sl){ return $$('.step', sl); }
+  const VIEW_ORDER = ['howto','weak','best'];
+  function wbViews(sl){ const wb = sl.classList.contains('wb') ? sl : null; if(!wb) return null; return VIEW_ORDER.filter(v => $(`.seg button[data-v="${v}"]`, wb)); }
+  function wbCurrent(sl){ const b = $('.seg button.on', sl); return b ? b.dataset.v : null; }
   function go(n, opts={}){
     n = Math.max(0, Math.min(slides.length-1, n));
     const prev = cur;
@@ -49,6 +55,8 @@
     cur = n;
     const st = steps(slides[n]);
     st.forEach(e => e.classList.toggle('shown', !!opts.allSteps));
+    const vs = wbViews(slides[n]); if (vs && slides[n]._showView) slides[n]._showView(opts.allSteps ? vs[vs.length-1] : vs[0]);
+    slides[n].dispatchEvent(new CustomEvent('stepchange'));
     // restart entrance animations
     $$('.reveal-up', slides[n]).forEach(el=>{ el.style.animation='none'; void el.offsetWidth; el.style.animation=''; });
     $('#progress').style.width = ((n)/(slides.length-1)*100)+'%';
@@ -58,17 +66,40 @@
     if(location.hash !== '#'+(n+1)) history.replaceState(null,'','#'+(n+1));
     document.dispatchEvent(new CustomEvent('slidechange',{detail:{index:n, prev, slide:slides[n]}}));
     $$('.ov-item').forEach((it,i)=>it.classList.toggle('cur', i===n));
+    broadcast();
+  }
+  function stepInfo(){
+    const sl = slides[cur]; const st = steps(sl); const vs = wbViews(sl);
+    let done = st.filter(e=>e.classList.contains('shown')).length, total = st.length;
+    if (vs){ total += vs.length-1; done += Math.max(0, vs.indexOf(wbCurrent(sl))); }
+    return { done, total };
   }
   function next(){
-    const hidden = steps(slides[cur]).filter(e=>!e.classList.contains('shown'));
-    if(hidden.length){ hidden[0].classList.add('shown'); return; }
+    const sl = slides[cur];
+    const vs = wbViews(sl);
+    if (vs){ const i = vs.indexOf(wbCurrent(sl)); if (i < vs.length-1){ sl._showView(vs[i+1]); broadcast(); return; } }
+    const hidden = steps(sl).filter(e=>!e.classList.contains('shown'));
+    if(hidden.length){ hidden[0].classList.add('shown'); sl.dispatchEvent(new CustomEvent('stepchange')); broadcast(); return; }
     if(cur < slides.length-1) go(cur+1);
   }
   function prev(){
-    const shown = steps(slides[cur]).filter(e=>e.classList.contains('shown'));
-    if(shown.length){ shown[shown.length-1].classList.remove('shown'); return; }
+    const sl = slides[cur];
+    const shown = steps(sl).filter(e=>e.classList.contains('shown'));
+    if(shown.length){ shown[shown.length-1].classList.remove('shown'); sl.dispatchEvent(new CustomEvent('stepchange')); broadcast(); return; }
+    const vs = wbViews(sl);
+    if (vs){ const i = vs.indexOf(wbCurrent(sl)); if (i > 0){ sl._showView(vs[i-1]); broadcast(); return; } }
     if(cur > 0) go(cur-1, {allSteps:true});
   }
+  /* ---------- presenter sync ---------- */
+  const chan = (!EMBED && 'BroadcastChannel' in window) ? new BroadcastChannel('vivaprep-sync') : null;
+  function broadcast(){ if (chan) chan.postMessage({ type:'state', index: cur, step: stepInfo(), count: slides.length }); }
+  if (chan) chan.onmessage = e => {
+    const m = e.data || {};
+    if (m.type === 'hello') broadcast();
+    else if (m.type === 'cmd'){ if (m.cmd==='next') next(); else if (m.cmd==='prev') prev(); else if (m.cmd==='go') go(m.index); }
+  };
+  function openPresenter(){ window.open('presenter.html', 'vivaprep-presenter', 'popup,width=1320,height=840'); }
+  window.addEventListener('hashchange', ()=>{ const n=parseInt(location.hash.slice(1),10); if(!isNaN(n) && n-1!==cur) go(n-1, {allSteps: EMBED && params.get('steps')==='all'}); });
   window.Deck = { go, next, prev, get index(){return cur;}, slides };
 
   document.addEventListener('keydown', e=>{
@@ -86,6 +117,8 @@
     else if(k==='b'||k==='B'||k==='.'){ $('#blackout').classList.toggle('on'); }
     else if(k==='h'||k==='H'||k==='?'){ $('#help').classList.toggle('open'); }
     else if(k==='c'||k==='C'){ document.body.classList.toggle('clean-mode'); }
+    else if(k==='p'||k==='P'){ openPresenter(); }
+    else if(k==='r'||k==='R'){ $('.reveal-all', slides[cur])?.click(); }
   });
   // swipe
   let tx=null;
@@ -119,6 +152,7 @@
   $('#btnFS')?.addEventListener('click',toggleFS);
   $('#btnTimer')?.addEventListener('click',()=>$('#timer').classList.toggle('open'));
   $('#btnHelp')?.addEventListener('click',()=>$('#help').classList.toggle('open'));
+  $('#btnPresenter')?.addEventListener('click',openPresenter);
   $('#btnPrev')?.addEventListener('click',prev);
   $('#btnNext')?.addEventListener('click',next);
   // internal links: data-goto="slide-id"
@@ -127,23 +161,33 @@
     const idx = slides.findIndex(s=>s.id===g.dataset.goto); if(idx>=0) go(idx);
   });
 
-  /* ---------- floating timer ---------- */
+  /* ---------- countdown timer (shared with presenter view) ---------- */
   (function timer(){
-    const box = $('#timer'), t = $('.t', box);
-    let total = 0, left = 0, run = null;
-    function show(){ const m=Math.floor(Math.abs(left)/60), s=Math.abs(left)%60; t.textContent=(left<0?'-':'')+m+':'+String(s).padStart(2,'0'); box.classList.toggle('warn', left<=60 && left>0); box.classList.toggle('over', left<=0 && total>0); }
-    function set(min){ total=min*60; left=total; stop(); show(); }
-    function start(){ if(run||!total) return; run=setInterval(()=>{ left--; show(); },1000); }
-    function stop(){ clearInterval(run); run=null; }
+    const T = window.VivaTimer; if(!T) return;
+    const box = $('#timer'), t = $('.t', box), chip = $('#timeChip'), inp = $('#timerInput');
+    function render(){
+      const st = T.get(), lv = T.level(st);
+      t.textContent = st.total ? T.fmt(st.left) : '--:--';
+      box.classList.remove('warn','danger','over'); if(lv) box.classList.add(lv);
+      chip.classList.toggle('show', !!st.total);
+      chip.className = 'show'.repeat(st.total?1:0) + (lv?' '+lv:'') + (st.running?'':' paused');
+      chip.querySelector('b').textContent = st.total ? T.fmt(st.left) : '';
+      $('[data-a="start"]', box).textContent = st.running ? '❚❚ Pause' : '▶ Start';
+    }
     box.addEventListener('click', e=>{
       const b=e.target.closest('button'); if(!b) return;
       const a=b.dataset.a;
-      if(a==='start') run?stop():start();
-      else if(a==='reset'){ left=total; stop(); show(); }
-      else if(a==='close'){ box.classList.remove('open'); }
-      else set(+a);
+      if(a==='start') T.toggle();
+      else if(a==='reset') T.reset();
+      else if(a==='close') box.classList.remove('open');
+      else if(a==='set'){ const sec=T.parse(inp.value); if(sec>0) T.set(sec); }
+      else if(a==='clear') T.clear();
+      else T.set(+a*60);
+      render();
     });
-    set(10);
+    inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ const sec=T.parse(inp.value); if(sec>0){ T.set(sec); render(); } } });
+    chip.addEventListener('click', ()=>box.classList.toggle('open'));
+    setInterval(render, 250); render();
   })();
 
   /* ---------- weak vs best toggles + spot the mistake ---------- */
@@ -153,16 +197,20 @@
       btns.forEach(b=>b.classList.toggle('on', b.dataset.v===which));
       views.forEach(v=>v.classList.toggle('hide', v.dataset.v!==which));
       notes.forEach(n=>n.classList.toggle('show', n.dataset.v===which));
+      const fc = $('.found-counter', wb), ra = $('.reveal-all', wb), rs = $('.reset-mistakes', wb);
+      [fc,ra,rs].forEach(x=>{ if(x) x.style.visibility = which==='weak' ? 'visible' : 'hidden'; });
     }
-    btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
-    show(wb.dataset.start || 'weak');
+    wb._showView = show;
+    btns.forEach(b=>b.addEventListener('click',()=>{ show(b.dataset.v); broadcast(); }));
+    show(btns[0]?.dataset.v || 'weak');
     const ms = $$('.mistake', wb), list = $$('.mlist li', wb), cnt = $('.found-counter b', wb);
     function upd(){ const n=ms.filter(m=>m.classList.contains('found')).length; if(cnt) cnt.textContent = `${n} / ${ms.length}`; }
     ms.forEach((m,i)=>{
       m.insertAdjacentHTML('afterbegin', `<span class="mk">${i+1}</span>`);
-      m.addEventListener('click', ev=>{ ev.stopPropagation(); m.classList.add('found'); list[i]?.classList.add('found'); upd(); });
+      m.addEventListener('click', ev=>{ ev.stopPropagation(); const on = !m.classList.contains('found'); m.classList.toggle('found', on); list[i]?.classList.toggle('found', on); upd(); });
     });
     $('.reveal-all', wb)?.addEventListener('click',()=>{ ms.forEach((m,i)=>{m.classList.add('found'); list[i]?.classList.add('found');}); upd(); });
+    $('.reset-mistakes', wb)?.addEventListener('click',()=>{ ms.forEach((m,i)=>{m.classList.remove('found'); list[i]?.classList.remove('found');}); upd(); });
     upd();
   });
 
@@ -212,32 +260,6 @@
     }
     rc.addEventListener('click', e=>{ const b=e.target.closest('.rcard'); if(b) sel(b.dataset.c); });
     sel('A3');
-  }
-
-  /* ---------- marks calculator ---------- */
-  const calc = $('#calc');
-  if(calc){
-    const rows = $('#calcRows');
-    rows.innerHTML = CODES.map(c=>`<div class="calc-row"><b class="${c[0]==='A'?'aqua':c[0]==='B'?'green':'amber'}">${c}</b><input type="range" min="0" max="5" step="1" value="${c==='A4'?2:c==='B1'?1:3}" data-c="${c}"><span data-v="${c}">3</span></div>`).join('');
-    function comp(){
-      const v = {}; $$('input', rows).forEach(i=>{ v[i.dataset.c]=+i.value; $(`[data-v="${i.dataset.c}"]`, rows).textContent=i.value; });
-      const A = ['A1','A2','A3','A4','A5','A6'].reduce((s,c)=>s+v[c]*2,0);
-      const B = v.B1*2;
-      const C = ['C1','C2','C3','C4','C5','C6'].reduce((s,c)=>s+v[c],0);
-      const tot = A/60*6 + B/10*1 + C/30*3;
-      $('#cA').textContent = `${A}/60`; $('#cB').textContent = `${B}/10`; $('#cC').textContent = `${C}/30`;
-      $('#bA').style.width = (A/60*100)+'%'; $('#bB').style.width=(B/10*100)+'%'; $('#bC').style.width=(C/30*100)+'%';
-      $('#cTot').textContent = tot.toFixed(2);
-    }
-    rows.addEventListener('input', comp); comp();
-    $$('[data-preset]', calc).forEach(b=>b.addEventListener('click',()=>{
-      const p=b.dataset.preset; $$('input', rows).forEach(i=>{
-        const c=i.dataset.c;
-        if(p==='all5') i.value=5;
-        else if(p==='miss') i.value = (c==='B1'||c==='A4'||c==='A6')?0:5;
-        else i.value=3;
-      }); comp();
-    }));
   }
 
   /* ---------- checklist with progress ring (localStorage) ---------- */
@@ -341,6 +363,24 @@
     $('#wheelHub').addEventListener('click', spin);
     $('#spinBtn')?.addEventListener('click', spin);
   }
+
+  /* ---------- examiner morph (step-driven) ---------- */
+  $$('.morph').forEach(m=>{
+    const sl = m.closest('.slide'); const trig = $('.morph-trigger', sl);
+    const upd = ()=> m.classList.toggle('is-friendly', !!trig && trig.classList.contains('shown'));
+    sl.addEventListener('stepchange', upd); m.addEventListener('click', ()=>{ if(trig){ trig.classList.toggle('shown'); upd(); broadcast(); } }); upd();
+  });
+  /* ---------- breathing guide ---------- */
+  $$('.breath').forEach(b=>{
+    const sl = b.closest('.slide'); const word = $('.breath-word', sl); const btn = $('.breath-btn', sl);
+    let timer=null, t0=0;
+    function phase(){ const t=((Date.now()-t0)/1000)%14; word.textContent = t<4 ? 'Breathe in… '+(4-Math.floor(t)) : t<8 ? 'Hold… '+(8-Math.floor(t)) : 'Breathe out… '+(14-Math.floor(t)); }
+    function start(){ b.classList.remove('run'); void b.offsetWidth; b.classList.add('run'); t0=Date.now(); clearInterval(timer); timer=setInterval(phase,200); phase(); if(btn) btn.innerHTML='<span class="material-symbols-rounded">stop_circle</span>Stop'; }
+    function stop(){ b.classList.remove('run'); clearInterval(timer); timer=null; word.textContent='Ready when you are'; if(btn) btn.innerHTML='<span class="material-symbols-rounded">play_circle</span>Start breathing'; }
+    btn?.addEventListener('click', ()=> timer?stop():start());
+    document.addEventListener('slidechange', e=>{ if(e.detail.slide!==sl) stop(); });
+    stop();
+  });
 
   /* ---------- QR helper (global) ---------- */
   window.makeQR = function(el, text, cell){

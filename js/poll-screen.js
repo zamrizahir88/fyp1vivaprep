@@ -1,17 +1,20 @@
 // Live poll — presenter screen (Firebase Firestore)
+// Each .poll element: data-poll="start|end", optional data-compare="start" (before/after chart), data-duration (s)
+// Firestore: polls/{pollId}/responses (words, many per phone) and polls/{pollId}/ratings/{deviceId} (1-5, once per phone)
 import { firebaseConfig } from './firebase-config.js';
-import { cleanText } from './poll-common.js';
+import { cleanText, RATING_FACES } from './poll-common.js';
 
-// Firebase is loaded lazily so the QR codes still render if the network is slow.
 const FB = 'https://www.gstatic.com/firebasejs/12.6.0/';
 let fbPromise = null;
 function firebase(){
   if (!fbPromise) fbPromise = Promise.all([import(FB + 'firebase-app.js'), import(FB + 'firebase-firestore.js')])
-    .then(([a, f]) => ({ db: f.getFirestore(a.initializeApp(firebaseConfig)), collection: f.collection, onSnapshot: f.onSnapshot }));
+    .then(([a, f]) => ({ db: f.getFirestore(a.initializeApp(firebaseConfig)), collection: f.collection, onSnapshot: f.onSnapshot }))
+    .catch(e => { fbPromise = null; throw e; });
   return fbPromise;
 }
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const EMBED = new URLSearchParams(location.search).has('embed');
 
 const STOP = new Set(('a an the and or but of to in on at for with is are was were be been am i im i\'m my me we our you your it its this that ' +
   'will would can could should if when what how why do does did not no so very too just about from by as than then there they them ' +
@@ -19,18 +22,29 @@ const STOP = new Set(('a an the and or but of to in on at for with is are was we
   'takut fear afraid scared worry worried feel feeling viva presentation').split(/\s+/));
 
 function makeId(prefix){ return prefix + '-' + Math.random().toString(36).slice(2,8); }
+function pollIdFor(name){
+  const k = 'vivaprep-poll-' + name;
+  let id = localStorage.getItem(k);
+  if (!id || !/^[a-z0-9-]{1,40}$/.test(id)) { id = makeId(name); localStorage.setItem(k, id); }
+  return id;
+}
+
+// ratings of each poll, shared so the end poll can compare with the start poll
+const ratingStore = {};           // name -> [1..5 values]
+const ratingListeners = {};       // name -> [fn]
+function setRatings(name, arr){ ratingStore[name] = arr; (ratingListeners[name] || []).forEach(fn => fn()); }
+function onRatings(name, fn){ (ratingListeners[name] = ratingListeners[name] || []).push(fn); }
 
 $$('.poll').forEach(el => {
-  const name = el.dataset.poll;                    // e.g. "fears"
+  const name = el.dataset.poll;
+  const compare = el.dataset.compare || '';
   const dur = parseInt(el.dataset.duration || '90', 10);
-  const lsKey = 'vivaprep-poll-' + name;
-  let pollId = localStorage.getItem(lsKey) || makeId(name);
-  localStorage.setItem(lsKey, pollId);
+  let pollId = pollIdFor(name);
 
   const qrBox = $('.qr-box', el), urlEl = $('.poll-url', el);
-  const numEl = $('.poll-count .num', el), cdEl = $('.poll-count .cd', el), countWrap = $('.poll-count', el);
-  const wall = $('.poll-wall', el), cloud = $('.poll-cloud', el), status = $('.poll-status', el);
-  let docs = [], unsub = null, left = dur, timer = null, mode = 'count', placed = [], shownIds = new Set();
+  const numEl = $('.poll-count .num', el), rnumEl = $('.poll-count .rnum', el), cdEl = $('.poll-count .cd', el), countWrap = $('.poll-count', el);
+  const wall = $('.poll-wall', el), cloud = $('.poll-cloud', el), chart = $('.poll-chart', el), status = $('.poll-status', el);
+  let docs = [], ratings = [], unsubs = null, left = dur, timer = null, mode = 'count', placed = [], shownIds = new Set();
 
   function pollUrl(){
     const base = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
@@ -41,35 +55,56 @@ $$('.poll').forEach(el => {
     window.makeQR && window.makeQR(qrBox, u);
     urlEl.innerHTML = 'or open <b>' + u.replace(/^https?:\/\//,'') + '</b>';
   }
+  function setStatus(){
+    status.innerHTML = `<span class="dot live"></span> live · ${ratings.length} rating${ratings.length===1?'':'s'} · ${docs.length} answer${docs.length===1?'':'s'}`;
+  }
+  function stop(){ if (unsubs) unsubs.forEach(f => f && f()); unsubs = null; }
   async function listen(){
-    if (unsub) unsub();
-    unsub = () => {};
-    docs = []; shownIds.clear(); placed = []; wall.innerHTML = ''; cloud.innerHTML=''; numEl.textContent = '0';
+    stop(); unsubs = [];
+    docs = []; ratings = []; shownIds.clear(); placed = []; wall.innerHTML = ''; cloud.innerHTML = '';
+    numEl.textContent = '0'; if (rnumEl) rnumEl.textContent = '0';
+    setRatings(name, []);
+    if (EMBED) { status.innerHTML = '<span class="dot"></span> preview (live on the main screen)'; return; }
     status.innerHTML = '<span class="dot"></span> connecting…';
     let fb;
-    try { fb = await firebase(); } catch (e) { status.innerHTML = '<span class="dot"></span> cannot reach Firebase — check internet'; unsub = null; return; }
+    try { fb = await firebase(); } catch (e) { status.innerHTML = '<span class="dot"></span> cannot reach Firebase — check internet'; unsubs = null; return; }
+    if (!unsubs) return;
     const { db, collection, onSnapshot } = fb;
-    unsub = onSnapshot(collection(db, 'polls', pollId, 'responses'), snap => {
+    const myId = pollId;
+    unsubs.push(onSnapshot(collection(db, 'polls', pollId, 'responses'), snap => {
+      if (myId !== pollId) return;
       docs = snap.docs.map(d => ({ id: d.id, text: cleanText(d.data().text || ''), t: d.data().createdAt?.toMillis?.() || 0 }))
                       .filter(d => d.text).sort((a,b) => a.t - b.t);
-      numEl.textContent = docs.length;
-      status.innerHTML = `<span class="dot live"></span> live · ${docs.length} response${docs.length===1?'':'s'}`;
+      numEl.textContent = docs.length; setStatus();
       if (mode === 'wall') addBubbles();
       if (mode === 'cloud') renderCloud();
-    }, err => { status.innerHTML = '<span class="dot"></span> offline: ' + err.code; });
+    }, err => { status.innerHTML = '<span class="dot"></span> offline: ' + err.code; }));
+    unsubs.push(onSnapshot(collection(db, 'polls', pollId, 'ratings'), snap => {
+      if (myId !== pollId) return;
+      ratings = snap.docs.map(d => d.data().rating).filter(r => Number.isInteger(r) && r >= 1 && r <= 5);
+      if (rnumEl) rnumEl.textContent = ratings.length; setStatus();
+      setRatings(name, ratings);
+      if (mode === 'chart') renderChart();
+    }, err => { status.innerHTML = '<span class="dot"></span> offline: ' + err.code; }));
   }
   function setMode(m){
     mode = m;
     countWrap.style.opacity = m === 'count' ? 1 : 0;
     wall.classList.toggle('show', m === 'wall');
     cloud.classList.toggle('show', m === 'cloud');
+    if (chart) chart.classList.toggle('show', m === 'chart');
+    $$('[data-act]', el).forEach(b => b.classList.toggle('on', b.dataset.act === m || (m === 'wall' && b.dataset.act === 'reveal')));
     if (m === 'wall') addBubbles();
     if (m === 'cloud') renderCloud();
+    if (m === 'chart') renderChart();
   }
   function fmt(s){ return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
   function startTimer(){
     clearInterval(timer); left = dur; cdEl.textContent = fmt(left); setMode('count');
-    timer = setInterval(() => { left--; cdEl.textContent = left > 0 ? fmt(left) : "Time's up!"; if (left <= 0) { clearInterval(timer); setTimeout(() => setMode('wall'), 900); } }, 1000);
+    timer = setInterval(() => {
+      left--; cdEl.textContent = left > 0 ? fmt(left) : "Time's up!";
+      if (left <= 0) { clearInterval(timer); setTimeout(() => setMode('chart'), 900); }
+    }, 1000);
   }
   function place(w, h){
     const W = wall.clientWidth - 40, H = wall.clientHeight - 40;
@@ -105,18 +140,48 @@ $$('.poll').forEach(el => {
     words.sort(() => Math.random() - .5);
     cloud.innerHTML = words.map(([w,c], i) => `<span style="font-size:${26 + 70*(c/max)}px;color:${cols[i%cols.length]};animation-delay:${i*0.04}s" title="${c}">${w}</span>`).join('');
   }
+  function hist(arr){ const h = [0,0,0,0,0]; arr.forEach(r => h[r-1]++); return h; }
+  function avg(arr){ return arr.length ? arr.reduce((a,b) => a+b, 0) / arr.length : 0; }
+  function renderChart(){
+    if (!chart) return;
+    const after = ratings;
+    const before = compare ? (ratingStore[compare] || []) : null;
+    const pct = arr => { const h = hist(arr), n = arr.length || 1; return h.map(c => c / n * 100); };
+    const pa = pct(after), pb = before ? pct(before) : null;
+    const max = Math.max(10, ...pa, ...(pb || [0]));
+    const cnt = hist(after), cntB = before ? hist(before) : null;
+    let head;
+    if (before) {
+      const d = avg(after) - avg(before);
+      head = `<div><div class="pc-legend"><span><i style="background:#3b82f6"></i>Before (${before.length})</span></div><div class="avg" style="color:#7dd3fc">${before.length ? avg(before).toFixed(1) : '–'}</div></div>
+              <div><div class="pc-legend"><span><i style="background:var(--aqua)"></i>After (${after.length})</span></div><div class="avg" style="color:var(--aqua)">${after.length ? avg(after).toFixed(1) : '–'}</div></div>
+              <div><div class="pc-legend">Change in average confidence</div><div class="avg" style="color:${d >= 0 ? 'var(--green)' : 'var(--amber)'}">${before.length && after.length ? (d >= 0 ? '+' : '') + d.toFixed(1) : '–'}</div></div>`;
+    } else {
+      head = `<div><div class="pc-legend">Average confidence (${after.length} rating${after.length===1?'':'s'})</div><div class="avg" style="color:var(--aqua)">${after.length ? avg(after).toFixed(1) + ' / 5' : '–'}</div></div>`;
+    }
+    const cols = RATING_FACES.map((f, i) => {
+      const bar = (cls, p, c) => `<div class="pc-bar ${cls}" style="height:${(p / max * 100).toFixed(1)}%"><span>${c}</span></div>`;
+      return `<div class="pc-col"><div class="pc-pair">${before ? bar('before', pb[i], cntB[i]) : ''}${bar(before ? 'after' : 'single', pa[i], cnt[i])}</div></div>`;
+    }).join('');
+    const lbls = RATING_FACES.map(f => `<div><span class="em">${f.e}</span>${f.l}</div>`).join('');
+    chart.innerHTML = `<div class="pc-head">${head}</div><div class="pc-bars">${cols}</div><div class="pc-lbl">${lbls}</div>`;
+  }
+  if (compare) onRatings(compare, () => { if (mode === 'chart') renderChart(); });
 
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const a = b.dataset.act;
     if (a === 'start') startTimer();
     else if (a === 'reveal') { clearInterval(timer); setMode('wall'); }
-    else if (a === 'cloud') setMode(mode === 'cloud' ? 'wall' : 'cloud');
+    else if (a === 'cloud') { clearInterval(timer); setMode('cloud'); }
+    else if (a === 'chart') { clearInterval(timer); setMode('chart'); }
     else if (a === 'count') setMode('count');
     else if (a === 'reset') {
-      if (!b.dataset.confirm) { b.dataset.confirm = '1'; b.querySelector('span:last-child').textContent = 'Click again'; setTimeout(() => { delete b.dataset.confirm; b.querySelector('span:last-child').textContent = 'New session'; }, 2500); return; }
-      delete b.dataset.confirm; b.querySelector('span:last-child').textContent = 'New session';
-      pollId = makeId(name); localStorage.setItem(lsKey, pollId); clearInterval(timer); cdEl.textContent = fmt(dur); renderQR(); listen(); setMode('count');
+      const lab = b.querySelector('span:last-child');
+      if (!b.dataset.confirm) { b.dataset.confirm = '1'; lab.textContent = 'Click again'; setTimeout(() => { delete b.dataset.confirm; lab.textContent = 'New session'; }, 2500); return; }
+      delete b.dataset.confirm; lab.textContent = 'New session';
+      pollId = makeId(name); localStorage.setItem('vivaprep-poll-' + name, pollId);
+      clearInterval(timer); cdEl.textContent = fmt(dur); renderQR(); listen(); setMode('count');
     }
   });
 
@@ -124,7 +189,13 @@ $$('.poll').forEach(el => {
   renderQR();
   // connect when the slide is first shown (and right away if it is the current slide)
   const slide = el.closest('.slide');
-  const onShow = () => { if (!unsub) listen(); };
+  const onShow = () => { if (!unsubs) listen(); };
   document.addEventListener('slidechange', ev => { if (ev.detail.slide === slide) onShow(); });
   if (slide.classList.contains('active')) onShow();
+  // the end poll needs the start ratings even if the start slide was skipped
+  if (name !== compare) document.addEventListener('slidechange', ev => {
+    const cmpEl = document.querySelector(`.poll[data-poll="${compare}"]`);
+    if (compare && ev.detail.slide === slide && cmpEl) cmpEl.dispatchEvent(new CustomEvent('poll-wake'));
+  });
+  el.addEventListener('poll-wake', onShow);
 });

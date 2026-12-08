@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenter view · Viva Presentation Preparation</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--abyss:#050f22;--navy:#0b1f3a;--navy-2:#11294b;--navy-3:#173661;--aqua:#2ee6d6;--amber:#ffb547;--green:#34d399;--red:#ff6b6b;--text:#eaf2ff;--muted:#9fb3c8;--line:rgba(159,179,200,.18)}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--abyss);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+  button{font:inherit;cursor:pointer}
+  .wrap{display:grid;grid-template-rows:auto 1fr auto;height:100%;padding:14px 18px;gap:12px}
+  header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header .num{font-family:Poppins;font-weight:800;font-size:26px;color:var(--aqua)}
+  header .ttl{font-family:Poppins;font-weight:700;font-size:22px}
+  header .sec{color:var(--muted);font-size:15px}
+  header .grow{flex:1}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px;color:var(--muted);white-space:nowrap}
+  .pill b{color:var(--text)}
+  .pill.ok b{color:var(--green)} .pill.late b{color:var(--amber)} .pill.very b{color:var(--red)}
+  .clock{font-family:Poppins;font-weight:700;font-size:24px;font-variant-numeric:tabular-nums}
+  main{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;min-height:0}
+  .col{display:flex;flex-direction:column;gap:12px;min-height:0}
+  .frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+  .frame .tag{position:absolute;left:10px;top:8px;z-index:2;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(5,15,34,.8);padding:3px 8px;border-radius:6px;color:var(--aqua)}
+  .frame.next .tag{color:var(--amber)}
+  .frame.cur{border-color:rgba(46,230,214,.55);box-shadow:0 0 0 2px rgba(46,230,214,.18)}
+  .notes{flex:1;min-height:0;overflow:auto;background:var(--navy);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .notes h3{margin:0 0 8px;font-family:Poppins;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
+  .notes ul{margin:0;padding-left:20px}
+  .notes li{font-size:20px;line-height:1.45;margin:6px 0}
+  .notes .cue{font-size:14px;color:var(--muted);margin-bottom:6px}
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{background:var(--navy-2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:600;font-size:16px}
+  .btn:hover{border-color:rgba(46,230,214,.5)}
+  .btn.big{padding:14px 28px;font-size:20px}
+  .btn.solid{background:var(--aqua);color:#032a28;border-color:var(--aqua)}
+  .timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .timer .t{font-family:Poppins;font-weight:800;font-size:44px;min-width:170px;font-variant-numeric:tabular-nums;color:var(--text)}
+  .timer.warn .t{color:var(--amber)} .timer.danger .t,.timer.over .t{color:var(--red)}
+  .timer input{width:140px;background:var(--navy-3);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 10px;font:inherit}
+  .timer .btn{padding:8px 12px;font-size:15px}
+  .steps{font-size:15px;color:var(--muted)}
+  .dots{display:inline-flex;gap:5px;vertical-align:middle;margin-left:6px}
+  .dots i{width:10px;height:10px;border-radius:50%;background:var(--navy-3)} .dots i.on{background:var(--aqua)}
+  #warnBox{display:none;background:rgba(255,181,71,.12);border:1px solid rgba(255,181,71,.5);color:#ffe2ad;border-radius:10px;padding:8px 14px;font-size:15px}
+  #warnBox.show{display:flex;gap:12px;align-items:center}
+  footer{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="num" id="num">–</span>
+    <div><div class="ttl" id="ttl">Connecting to the deck…</div><div class="sec" id="sec"></div></div>
+    <span class="steps" id="steps"></span>
+    <span class="grow"></span>
+    <span class="pill" id="plan">Plan: –</span>
+    <span class="pill" id="pace" style="display:none"></span>
+    <span class="clock" id="clock">--:--</span>
+  </header>
+  <main>
+    <div class="col">
+      <div class="frame cur"><span class="tag">Now (all steps)</span><iframe id="fCur" title="Current slide" src="about:blank"></iframe></div>
+      <div id="warnBox"><span>The deck window is not connected. Open it, then press <b>P</b> in the deck, or click:</span><button class="btn" id="openDeck">Open deck</button></div>
+      <div class="bar">
+        <button class="btn big" id="bPrev">◀ Back</button>
+        <button class="btn big solid" id="bNext">Next ▶</button>
+        <span class="grow" style="flex:1"></span>
+        <div class="timer" id="timer">
+          <span class="t" id="tVal">--:--</span>
+          <input id="tIn" placeholder="minutes, e.g. 90" aria-label="Countdown length">
+          <button class="btn" data-a="set">Set</button><button class="btn" data-a="90">90m</button><button class="btn" data-a="120">2h</button>
+          <button class="btn solid" data-a="start" id="tStart">▶ Start</button><button class="btn" data-a="reset" title="Back to full time">↺</button>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="frame next"><span class="tag">Next</span><iframe id="fNext" title="Next slide" src="about:blank"></iframe></div>
+      <div class="notes"><h3>Speaker notes</h3><div class="cue" id="cue"></div><ul id="notes"><li>Waiting for the deck…</li></ul></div>
+    </div>
+  </main>
+  <footer><span>→ / Space / PageDown: next · ← / PageUp: back · the clicker works when this window is focused</span><span>Timer is shared with the deck (bottom bar chip)</span></footer>
+</div>
+<script src="js/timer.js"></script>
+<script src="js/notes.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const T = window.VivaTimer, NOTES = window.SPEAKER_NOTES || {}, START = window.TALK_START || {h:17,m:0};
+  const chan = 'BroadcastChannel' in window ? new BroadcastChannel('vivaprep-sync') : null;
+  let meta = [], idx = -1, count = 0, lastState = 0, curLoaded = -1, nextLoaded = -1;
+
+  function clockStr(d){ let h = d.getHours(), m = d.getMinutes(); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + ':' + String(m).padStart(2,'0') + ' ' + ap; }
+  function planStr(min){ const d = new Date(); d.setHours(START.h, START.m + Math.floor(min), Math.round((min % 1) * 60), 0); return clockStr(d); }
+
+  // read slide titles from the embedded deck
+  const fCur = $('#fCur'), fNext = $('#fNext');
+  fCur.src = 'index.html?embed=1&steps=all#1';
+  fNext.src = 'index.html?embed=1#2';
+  fCur.addEventListener('load', () => {
+    try {
+      const D = fCur.contentWindow.Deck;
+      meta = D.slides.map(s => ({ id: s.id, title: s.dataset.title || '', section: s.dataset.section || '' }));
+      count = meta.length; render();
+    } catch(e) {}
+  });
+
+  function render(){
+    if (idx < 0 || !meta.length) return;
+    const m = meta[idx] || {};
+    $('#num').textContent = (idx + 1) + ' / ' + count;
+    $('#ttl').textContent = m.title;
+    $('#sec').textContent = m.section;
+    if (curLoaded !== idx) { fCur.contentWindow.location.hash = '#' + (idx + 1); curLoaded = idx; }
+    const n = Math.min(idx + 1, count - 1);
+    if (nextLoaded !== n) { fNext.contentWindow.location.hash = '#' + (n + 1); nextLoaded = n; }
+    $('.frame.next .tag').textContent = idx + 1 >= count ? 'End of deck' : 'Next: ' + (meta[n].title || '');
+    const note = NOTES[m.id];
+    if (note) {
+      $('#notes').innerHTML = note.n.map(x => '<li>' + x + '</li>').join('');
+      $('#cue').textContent = 'Planned: ' + planStr(note.t) + ' · about ' + (note.d < 1 ? '30 s' : note.d + ' min');
+      $('#plan').innerHTML = 'Plan: <b>' + planStr(note.t) + '</b>';
+    } else {
+      $('#notes').innerHTML = '<li>No notes for this slide.</li>'; $('#cue').textContent = ''; $('#plan').textContent = 'Plan: –';
+    }
+    pace();
+  }
+  function pace(){
+    const el = $('#pace'), note = meta[idx] && NOTES[meta[idx].id], st = T.get();
+    if (!note || !st.total || (st.left === st.total && !st.running)) { el.style.display = 'none'; return; }
+    const elapsed = (st.total - st.left) / 60, diff = Math.round(elapsed - note.t);
+    el.style.display = '';
+    el.className = 'pill ' + (diff <= 1 ? 'ok' : diff <= 5 ? 'late' : 'very');
+    el.innerHTML = diff <= 1 ? (diff < -1 ? '<b>' + (-diff) + ' min ahead</b>' : '<b>On time</b>') : '<b>' + diff + ' min behind</b>';
+  }
+
+  if (chan) {
+    chan.onmessage = e => {
+      const m = e.data || {};
+      if (m.type !== 'state') return;
+      lastState = Date.now(); idx = m.index; count = m.count || count;
+      const s = m.step || { done: 0, total: 0 };
+      $('#steps').innerHTML = s.total ? 'Step ' + s.done + ' / ' + s.total + '<span class="dots">' + Array.from({length: s.total}, (_, i) => '<i class="' + (i < s.done ? 'on' : '') + '"></i>').join('') + '</span>' : '';
+      render();
+    };
+    chan.postMessage({ type: 'hello' });
+    setInterval(() => { if (Date.now() - lastState > 4000) chan.postMessage({ type: 'hello' }); }, 2000);
+  }
+  function send(cmd, extra){ if (chan) chan.postMessage(Object.assign({ type: 'cmd', cmd }, extra || {})); }
+  $('#bNext').onclick = () => send('next');
+  $('#bPrev').onclick = () => send('prev');
+  $('#openDeck').onclick = () => window.open('index.html', 'vivaprep-deck');
+  document.addEventListener('keydown', e => {
+    if ((e.target.tagName || '').toLowerCase() === 'input') return;
+    if (['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)) { e.preventDefault(); send('next'); }
+    else if (['ArrowLeft','PageUp','ArrowUp','Backspace'].includes(e.key)) { e.preventDefault(); send('prev'); }
+  });
+
+  // timer (shared via localStorage)
+  const box = $('#timer'), tIn = $('#tIn');
+  function tRender(){
+    const st = T.get(), lv = T.level(st);
+    $('#tVal').textContent = st.total ? T.fmt(st.left) : '--:--';
+    box.classList.remove('warn','danger','over'); if (lv) box.classList.add(lv);
+    $('#tStart').textContent = st.running ? '❚❚ Pause' : '▶ Start';
+    $('#clock').textContent = clockStr(new Date());
+    $('#warnBox').classList.toggle('show', Date.now() - lastState > 5000);
+    pace();
+  }
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'start') T.toggle(); else if (a === 'reset') T.reset();
+    else if (a === 'set') { const s = T.parse(tIn.value); if (s > 0) T.set(s); }
+    else T.set(+a * 60);
+    tRender();
+  });
+  tIn.addEventListener('keydown', e => { if (e.key === 'Enter') { const s = T.parse(tIn.value); if (s > 0) { T.set(s); tRender(); } } });
+  setInterval(tRender, 250); tRender();
+})();
+</script>
+</body>
+</html>

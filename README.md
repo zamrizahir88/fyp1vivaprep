@@ -8,35 +8,55 @@ Interactive web slides for the NMK30004 Final Year Project I weekly talk at FKTE
 
 | Key | Action |
 | --- | --- |
-| `→` `Space` `PageDown` (clicker) | Next step or slide |
+| `→` `Space` `PageDown` (clicker) | Next step, tab or slide |
 | `←` `PageUp` | Back |
 | `O` | Overview: jump to any slide |
 | `F` | Fullscreen |
-| `T` | Floating countdown timer (5 / 10 / 15 min) |
+| `T` | Countdown timer: type any length (`90` = 90 min, `1:30` = 1 h 30 min) or pick 30/60/90 min/2 h |
+| `P` | Presenter view (opens a second window) |
+| `R` | Reveal all mistakes on a weak slide |
 | `B` | Blackout screen |
 | `C` | Hide the bottom bar |
 | `H` | Help |
 
 The bottom bar lights up the rubric criteria (A1–C6) each slide supports.
 
+### Countdown timer
+
+Set it before you start. Once set, a chip in the bottom bar shows the time left: amber at 10 minutes, red at 5 minutes, flashing when time is up. Click the chip to open the controls. The timer survives a page refresh and is shared with the presenter view.
+
+### Presenter view
+
+Press `P` (or the presenter button in the bottom bar). Put the deck window on the projector and keep `presenter.html` on the laptop. It shows the current slide, the next slide, speaker notes with planned times for a 5:00–7:00 pm talk, the countdown, and how far ahead or behind plan you are. The arrow keys and a clicker work in either window. Notes are in `js/notes.js`.
+
+### Section 4 slides
+
+Each section slide has three tabs: **How-to → Weak → Best**. `→` moves through them. On the weak slide, click a mistake to mark it, click again to un-mark it; **Reset** restores the slide.
+
 ## Live polls (Firebase)
 
-Two Mentimeter-style polls: slide 3 (viva fears) and the takeaway slide near the end.
+Opening poll (slide 2) and closing poll (slide 43).
 
-1. Students scan the QR code and type an anonymous answer on `poll.html`.
-2. Press **Start** for the countdown. Answers stay hidden and only the count shows.
-3. When time is up the answers appear as bubbles. Click a bubble to highlight it, double-click to hide it.
-4. **Word cloud** switches to a word-frequency view.
-5. **New session** (click twice) creates a fresh poll with a new QR code. Use it before the real talk to clear test answers.
+1. Students scan the QR code and open `poll.html`.
+2. They rate their confidence 1–5 (**once per phone**), then send as many words as they like (fears at the start, feelings at the end).
+3. Press **Start** for the countdown. Results stay hidden and only the counts show.
+4. When time is up, the confidence chart appears. On the closing poll it is a **before / after** chart with the change in average confidence.
+5. **Fears / Words** shows answers as bubbles (click to highlight, double-click to hide). **Word cloud** shows common words.
+6. **New session** (click twice) creates a fresh poll with a new QR code. Use it on both polls before the real talk to clear test answers.
 
-Data lives in Firestore project `fyp1vivaprep` under `polls/{pollId}/responses`. Rules (`firestore.rules`) allow anyone to add a short answer (max 200 characters) and read answers, with no edits or deletes from the browser. Old answers can be deleted in the Firebase console.
+The before/after comparison uses the opening poll id saved in the same browser, so run both polls from the same laptop and browser.
+
+Data lives in Firestore project `fyp1vivaprep`: words in `polls/{pollId}/responses`, ratings in `polls/{pollId}/ratings/{deviceId}`. Rules (`firestore.rules`) allow anyone to add a short answer (max 200 characters) or one rating (1–5) per device, and to read them; nothing can be edited or deleted from the browser. Old data can be deleted in the Firebase console.
 
 ## Files
 
-- `index.html` – the deck (60 slides)
-- `poll.html` – phone page for poll answers
+- `index.html` – the deck (45 slides)
+- `presenter.html` – presenter view
+- `poll.html` – phone page for the polls
 - `checklist.html` – phone version of the rubric self-check
 - `css/deck.css`, `js/deck.js` – theme and deck engine
-- `js/poll-screen.js`, `js/poll-common.js`, `js/firebase-config.js` – live poll
+- `js/timer.js` – shared countdown timer
+- `js/notes.js` – speaker notes
+- `js/poll-screen.js`, `js/poll-common.js`, `js/firebase-config.js` – live polls
 - `js/questions.js` – examiner question spinner
 - `vendor/qrcode.js` – QR generator (MIT, Kazuhiko Arase)
