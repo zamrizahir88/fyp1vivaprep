@@ -1,0 +1,15 @@
+// Examiner question bank for the spinner (FuzzyFishCare case + generic)
+window.VIVA_QUESTIONS = [
+  { short: 'Why fuzzy?', tag: 'Justify · A2', q: 'Why did you choose fuzzy logic instead of machine learning or simple thresholds?', tip: 'Compare briefly: thresholds are rigid, ML needs a large dataset; fuzzy handles gradual, overlapping conditions with explainable rules. Point to your SoTA table.' },
+  { short: 'Why these inputs?', tag: 'Justify · A2', q: 'Why only pH, turbidity and TDS as fuzzy inputs? Why not dissolved oxygen?', tip: 'Give the reason (site observation, sensor cost, scope) and admit DO is future work. Honest scope beats over-claiming.' },
+  { short: 'MF ranges?', tag: 'Clarify · A5', q: 'How did you decide the ranges of your membership functions?', tip: 'Cite where the ranges came from (literature, catfish guidelines, site data). Have a backup slide with the MF plots.' },
+  { short: 'Sensor fails?', tag: 'What if · A2', q: 'What happens if the pH sensor gives a wrong reading or fails?', tip: 'Show you thought about it: range checks, alerts on Blynk, calibration plan in FYP2. If not yet designed, say how you would.' },
+  { short: 'Novelty?', tag: 'Gap · A4', q: 'What is new in your project compared with existing systems?', tip: 'Use your gap statement: low-cost ESP32 + Mamdani fusion of 3 inputs + automatic water-exchange decision for small-scale catfish farms.' },
+  { short: 'Validation?', tag: 'Future · A6', q: 'Your results are simulated. How will you prove it works in a real pond?', tip: 'Describe the FYP2 test: calibrate sensors, compare decisions with lab readings or a handheld meter, measure water saved.' },
+  { short: 'Cost?', tag: 'Societal · B1', q: 'How much does the system cost, and can an asnaf farmer afford it?', tip: 'Have a cost table in backup. Compare with the cost of fish loss or water and electricity wasted.' },
+  { short: 'Safety?', tag: 'Societal · B1', q: 'Electronics and pumps near water — how do you handle safety?', tip: 'Waterproof (IP-rated) enclosure, low-voltage sensors, isolated relays, proper grounding. Mention the standard.' },
+  { short: 'Which SDG?', tag: 'Societal · B1', q: 'You listed SDGs. Explain exactly how your project contributes to one of them.', tip: 'Pick one (e.g. SDG 6: less unnecessary water replacement) and explain the mechanism, not just the logo.' },
+  { short: 'Defuzzify?', tag: 'Knowledge · A1', q: 'Explain how the centroid defuzzification gives the final WQI value.', tip: 'Explain in plain words first ("centre of gravity of the output shape"), then show your worked example backup slide.' },
+  { short: 'Limitation?', tag: 'Weakness · A6', q: 'What is the biggest limitation of your current work?', tip: 'Name it confidently and give the plan to address it. A known limitation is a strength in a viva.' },
+  { short: 'Feedback?', tag: 'Growth · C6', q: 'What did you change after your supervisor\'s feedback?', tip: 'Give a concrete before-and-after example. This directly scores C6.' }
+];

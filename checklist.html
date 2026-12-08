@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viva rubric self-check · FYP1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--abyss:#050f22;--navy-2:#11294b;--navy-3:#173661;--aqua:#2ee6d6;--amber:#ffb547;--green:#34d399;--red:#ff6b6b;--text:#eaf2ff;--muted:#9fb3c8;--line:rgba(159,179,200,.2)}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(600px 400px at 20% 0%,#12305a,transparent 70%),var(--abyss);color:var(--text);font-family:Inter,system-ui,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:22px 18px 40px}
+  .kick{font-family:Poppins;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
+  h1{font-family:Poppins;font-size:26px;margin:6px 0 4px}
+  p{color:var(--muted);margin:0 0 14px;font-size:15px}
+  .bar{height:12px;border-radius:8px;background:var(--navy-3);overflow:hidden;margin:6px 0 4px}
+  .bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s,background .4s}
+  .pct{font-family:Poppins;font-weight:700}
+  h2{font-family:Poppins;font-size:16px;margin:20px 0 8px}
+  .chk{display:flex;gap:12px;align-items:flex-start;background:rgba(17,41,75,.8);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;user-select:none}
+  .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);flex:none;display:grid;place-items:center;margin-top:1px}
+  .chk.on{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08)}
+  .chk.on .box{background:var(--green);border-color:var(--green)}
+  .chk.on .box::after{content:"✓";color:#052a1c;font-weight:900}
+  .code{font-family:Poppins;font-weight:700;min-width:30px}
+  .A{color:var(--aqua)} .B{color:var(--green)} .C{color:var(--amber)}
+  .t b{display:block;font-size:16px} .t span{font-size:14px;color:var(--muted)}
+  button{margin-top:18px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit}
+  footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="kick">FYP1 Viva · Rubric self-check</div>
+  <h1>Is every criterion in your deck?</h1>
+  <p>Not presented = not marked. Tick each item when your slides or preparation cover it. Saved on this phone only.</p>
+  <div class="bar"><i id="bar"></i></div><div><span class="pct" id="pct">0%</span> <span style="color:var(--muted);font-size:14px" id="cnt"></span></div>
+  <div id="list"></div>
+  <button id="reset">Reset all</button>
+  <footer>Viva Presentation Preparation · FKTEN, Universiti Malaysia Perlis</footer>
+</main>
+<script>
+const ITEMS = [
+  ['A','A1','Ability to respond to questions','Backup slides ready; practised answers to likely questions'],
+  ['A','A2','Problem-solving ability','Every design choice justified with theory'],
+  ['A','A3','Objectives, problem statement & scope','Problems → SMART objectives → covered / not covered scope, linked'],
+  ['A','A4','Literature outcomes','SoTA table, 2–3 key works, clear gap, more than 10 quality recent references'],
+  ['A','A5','Methodology & flowchart','Block diagram, readable flowchart, method linked to objectives'],
+  ['A','A6','Results & discussion','Key results explained, compared, limitations stated'],
+  ['B','B1','Societal & global issues','Own slide: societal, health, safety, legal, cultural issues + mitigation + standards + SDGs'],
+  ['C','C1','Clarity of presentation','Clear storyline, signposts, FYP2 plan'],
+  ['C','C2','Visual aid creativity','High contrast, 24 pt+, diagrams over text, consistent design'],
+  ['C','C3','Time management','Rehearsed with a timer, within ±30 s of the slot'],
+  ['C','C4','Self-confidence','First 30 seconds memorised, eye contact practised'],
+  ['C','C5','Professional appearance','Attire and grooming planned'],
+  ['C','C6','Adaptability & feedback','Supervisor feedback applied and can be shown']
+];
+const KEY = 'vivaprep-mobile-rubric';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+const list = document.getElementById('list');
+let lastGroup = '';
+const groups = { A: 'A · Knowledge depth (60)', B: 'B · Societal & global issues (10)', C: 'C · Oral presentation (30)' };
+ITEMS.forEach(([g, code, name, desc]) => {
+  if (g !== lastGroup) { const h = document.createElement('h2'); h.textContent = groups[g]; h.className = g; list.appendChild(h); lastGroup = g; }
+  const d = document.createElement('div'); d.className = 'chk' + (saved[code] ? ' on' : ''); d.dataset.code = code;
+  d.innerHTML = `<span class="box"></span><span class="code ${g}">${code}</span><span class="t"><b>${name}</b><span>${desc}</span></span>`;
+  d.onclick = () => { d.classList.toggle('on'); save(); };
+  list.appendChild(d);
+});
+function save(){
+  const o = {}; document.querySelectorAll('.chk.on').forEach(c => o[c.dataset.code] = 1);
+  localStorage.setItem(KEY, JSON.stringify(o)); upd();
+}
+function upd(){
+  const n = document.querySelectorAll('.chk.on').length, p = n / ITEMS.length;
+  const bar = document.getElementById('bar'); bar.style.width = (p * 100) + '%'; bar.style.background = p === 1 ? 'var(--green)' : p > .5 ? 'var(--aqua)' : 'var(--amber)';
+  document.getElementById('pct').textContent = Math.round(p * 100) + '%';
+  document.getElementById('cnt').textContent = `${n} of ${ITEMS.length} criteria covered` + (p === 1 ? ' 🎉' : '');
+}
+document.getElementById('reset').onclick = () => { document.querySelectorAll('.chk').forEach(c => c.classList.remove('on')); save(); };
+upd();
+</script>
+</body>
+</html>

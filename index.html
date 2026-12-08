@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viva Presentation Preparation · FYP1 · FKTEN UniMAP</title>
+<meta name="description" content="Interactive talk: how to present your Final Year Project 1 viva well, mapped to every viva rubric criterion.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0">
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<div id="ocean"></div>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+<!-- =========================================================
+     OPENING
+     ========================================================= -->
+<section class="slide title-slide" id="s-title" data-title="Title" data-section="Opening">
+  <div class="row" style="align-items:center;gap:70px;flex:1">
+    <div class="grow reveal-up">
+      <div><span class="logo-badge"><img src="assets/unimap-logo.png" alt="Universiti Malaysia Perlis"></span></div>
+      <div class="kicker" style="margin-top:34px">NMK30004 · Final Year Project I · Weekly Talk</div>
+      <h1>Viva Presentation<br><span class="hl">Preparation</span></h1>
+      <div class="sub">Present like an engineer. Defend like an expert.</div>
+      <div class="row" style="gap:12px;margin-top:30px;flex-wrap:wrap">
+        <span class="pill"><span class="material-symbols-rounded">calendar_month</span>Wed, 9 Dec 2026 · 5–7 pm</span>
+        <span class="pill amber"><span class="material-symbols-rounded">location_on</span>VIBE 1, FKTEN</span>
+        <span class="pill green"><span class="material-symbols-rounded">school</span>Engineering Technology Programme</span>
+      </div>
+    </div>
+    <div class="col center reveal-up" style="gap:26px">
+      <div class="ring-wrap"><img class="speaker-photo" src="assets/speaker.jpg" alt="Speaker"></div>
+      <div style="text-align:center">
+        <div style="font-family:var(--font-head);font-weight:700;font-size:26px">Mohd Zamri Bin Zahir Ahmad</div>
+        <div class="muted small">Ph.D, P.Tech · Senior Lecturer, FKTEN</div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-auto tiny muted" style="display:flex;gap:18px;align-items:center"><span class="material-symbols-rounded" style="font-size:20px">keyboard</span>Use → / ← or a clicker · <b>O</b> overview · <b>F</b> fullscreen · <b>T</b> timer · <b>H</b> help</div>
+</section>
+
+<section class="slide" id="s-speaker" data-title="About the speaker" data-section="Opening">
+  <div class="kicker">Your speaker today</div>
+  <div class="row grow" style="gap:60px;align-items:center">
+    <div class="ring-wrap reveal-up"><img class="speaker-photo" style="width:340px;height:340px" src="assets/speaker.jpg" alt="Speaker"></div>
+    <div class="col grow reveal-up" style="gap:16px">
+      <h2 style="margin:0">Mohd Zamri Bin Zahir Ahmad<br><span class="hl" style="font-size:40px">Ph.D, P.Tech</span></h2>
+      <div class="lead">Senior Lecturer · Fakulti Kejuruteraan &amp; Teknologi Elektronik (FKTEN)<br>Universiti Malaysia Perlis (UniMAP)</div>
+      <div class="row" style="gap:14px;flex-wrap:wrap;margin-top:8px">
+        <span class="pill"><span class="material-symbols-rounded">mail</span>zamrizahir@unimap.edu.my</span>
+        <span class="pill green"><span class="material-symbols-rounded">language</span>fkten.unimap.edu.my</span>
+        <span class="pill amber"><span class="material-symbols-rounded">badge</span>zamrizahir88.github.io/cv</span>
+      </div>
+      <div class="card aqua" style="margin-top:18px;max-width:900px">
+        <p style="font-size:24px"><span class="material-symbols-rounded anim-bob" style="color:var(--amber);vertical-align:-6px">emoji_objects</span> Today is <b>not</b> a lecture about your project content. It is about <b class="aqua">how to show it</b> so examiners can give you the marks you have already earned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-poll-fears" data-title="Live poll: your viva fears" data-section="Opening" data-rubric="C4">
+  <div class="kicker">Live poll · warm-up</div>
+  <h2 style="margin-bottom:18px">What is your <span class="hl">biggest fear</span> about your viva?</h2>
+  <div class="row grow poll" data-poll="fears" data-duration="90" style="min-height:0">
+    <div class="poll-left">
+      <div class="qr-box"></div>
+      <div class="poll-url"></div>
+      <div class="poll-ctrl">
+        <button class="btn solid" data-act="start"><span class="material-symbols-rounded">timer</span><span>Start 1:30</span></button>
+        <button class="btn" data-act="reveal"><span class="material-symbols-rounded">visibility</span><span>Reveal</span></button>
+        <button class="btn amber" data-act="cloud"><span class="material-symbols-rounded">cloud</span><span>Word cloud</span></button>
+        <button class="btn ghost" data-act="count"><span class="material-symbols-rounded">tag</span><span>Count</span></button>
+        <button class="btn ghost" data-act="reset"><span class="material-symbols-rounded">restart_alt</span><span>New session</span></button>
+      </div>
+      <div class="tiny muted" style="text-align:center">Anonymous · scan with your phone camera</div>
+    </div>
+    <div class="poll-main">
+      <div class="poll-status"><span class="dot"></span> waiting</div>
+      <div class="poll-count"><div class="muted" style="font-size:26px">answers received</div><div class="num">0</div><div class="cd">1:30</div><div class="muted small">Answers stay hidden until time is up 🤫</div></div>
+      <div class="poll-wall"></div>
+      <div class="poll-cloud"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-agenda" data-title="Roadmap" data-section="Opening">
+  <div class="kicker">Today's roadmap</div>
+  <h2>Eight stops from <span class="hl">fear</span> to <span class="hl">full marks</span></h2>
+  <div class="grid-4 grow reveal-up" style="align-content:start">
+    <button class="card" data-goto="s-div-rubric" style="text-align:left;color:inherit"><div class="icon-badge"><span class="material-symbols-rounded">fact_check</span></div><h3 style="margin-top:14px">01 · The rubric</h3><p>What examiners actually score — and how marks are lost.</p></button>
+    <button class="card" data-goto="s-div-structure" style="text-align:left;color:inherit"><div class="icon-badge"><span class="material-symbols-rounded">account_tree</span></div><h3 style="margin-top:14px">02 · Structure</h3><p>The 12-part storyline and time budget.</p></button>
+    <button class="card" data-goto="s-div-design" style="text-align:left;color:inherit"><div class="icon-badge amber"><span class="material-symbols-rounded">palette</span></div><h3 style="margin-top:14px">03 · Slide design</h3><p>Contrast, fonts, visuals, layout.</p></button>
+    <button class="card" data-goto="s-div-sections" style="text-align:left;color:inherit"><div class="icon-badge amber"><span class="material-symbols-rounded">set_meal</span></div><h3 style="margin-top:14px">04 · Section by section</h3><p>Weak vs best slides using one real case.</p></button>
+    <button class="card" data-goto="s-div-delivery" style="text-align:left;color:inherit"><div class="icon-badge green"><span class="material-symbols-rounded">record_voice_over</span></div><h3 style="margin-top:14px">05 · Delivery</h3><p>Voice, body, time, confidence, attire.</p></button>
+    <button class="card" data-goto="s-div-qa" style="text-align:left;color:inherit"><div class="icon-badge green"><span class="material-symbols-rounded">forum</span></div><h3 style="margin-top:14px">06 · Q&amp;A</h3><p>How to answer, recover and respond to feedback.</p></button>
+    <button class="card" data-goto="s-div-tools" style="text-align:left;color:inherit"><div class="icon-badge red"><span class="material-symbols-rounded">design_services</span></div><h3 style="margin-top:14px">07 · Tools</h3><p>Canva, NotebookLM, PowerPoint &amp; friends.</p></button>
+    <button class="card" data-goto="s-dayof" style="text-align:left;color:inherit"><div class="icon-badge red"><span class="material-symbols-rounded">checklist</span></div><h3 style="margin-top:14px">08 · Viva-day kit</h3><p>Checklists you can use tonight.</p></button>
+  </div>
+  <div class="tiny muted">Watch the <b class="aqua">rubric bar</b> at the bottom: it lights up the criteria each slide helps you score.</div>
+</section>
+
+<section class="slide" id="s-why" data-title="What examiners want" data-section="Opening" data-rubric="A1 A3 A5 A6">
+  <div class="kicker">The examiner's mindset</div>
+  <h2>In 15–20 minutes, examiners try to answer <span class="hl">three questions</span></h2>
+  <div class="grid-3 grow reveal-up" style="align-content:center">
+    <div class="card aqua"><div class="icon-badge"><span class="material-symbols-rounded anim-pulse">psychology</span></div><h3 style="margin-top:16px">Do you understand it?</h3><p>The problem, the theory, and why your approach fits.</p><div style="margin-top:14px"><span class="pill">A2 · A3 · A4</span></div></div>
+    <div class="card amber"><div class="icon-badge amber"><span class="material-symbols-rounded anim-bob">construction</span></div><h3 style="margin-top:16px">Did you really do it?</h3><p>Clear methodology, flowchart, evidence and honest results.</p><div style="margin-top:14px"><span class="pill amber">A5 · A6</span></div></div>
+    <div class="card green"><div class="icon-badge green"><span class="material-symbols-rounded anim-wiggle">shield</span></div><h3 style="margin-top:16px">Can you defend it?</h3><p>Answer questions with confidence and respond to feedback.</p><div style="margin-top:14px"><span class="pill green">A1 · C4 · C6</span></div></div>
+  </div>
+  <div class="card step" style="text-align:center"><p style="font-size:28px">Your slides are <b class="amber">evidence</b>. Your talk is the <b class="aqua">argument</b>. Your Q&amp;A is the <b class="green">defence</b>.</p></div>
+</section>
+
+<!-- =========================================================
+     01 RUBRIC
+     ========================================================= -->
+<section class="slide divider" id="s-div-rubric" data-title="01 · The rubric" data-section="01 · The rubric">
+  <div class="row" style="align-items:center;gap:50px">
+    <div class="num">01</div>
+    <div class="reveal-up"><div class="kicker">Section</div><h2>Know the rubric</h2><p class="lead">You cannot hit a target you have never looked at.</p>
+      <div class="chips"><span class="pill">A · Knowledge depth 60</span><span class="pill green">B · Societal &amp; global 10</span><span class="pill amber">C · Oral presentation 30</span></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-rubric-glance" data-title="Rubric at a glance" data-section="01 · The rubric" data-rubric="A1 A2 A3 A4 A5 A6 B1 C1 C2 C3 C4 C5 C6">
+  <div class="kicker">NMK30004 Viva presentation rubric</div>
+  <h2>100 rubric points → <span class="hl">10 marks</span> of your FYP1 grade</h2>
+  <div class="row grow" style="align-items:center;gap:60px">
+    <div class="donut-wrap reveal-up">
+      <svg viewBox="0 0 42 42" width="380" height="380" style="transform:rotate(-90deg)">
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#173661" stroke-width="5"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#2ee6d6" stroke-width="5" stroke-dasharray="60 40" stroke-dashoffset="0"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#34d399" stroke-width="5" stroke-dasharray="10 90" stroke-dashoffset="-60"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#ffb547" stroke-width="5" stroke-dasharray="30 70" stroke-dashoffset="-70"/>
+      </svg>
+      <div class="center-txt"><b>100</b><span class="muted">rubric points</span></div>
+    </div>
+    <div class="col grow reveal-up" style="gap:18px">
+      <div class="card aqua row" style="align-items:center;gap:22px"><div class="icon-badge"><span class="material-symbols-rounded">psychology</span></div><div class="grow"><h3>A · Knowledge depth — 60</h3><p>A1–A6, each scored 0–5 × 2. Converted to <b class="aqua">6 marks</b>.</p></div></div>
+      <div class="card green row" style="align-items:center;gap:22px"><div class="icon-badge green"><span class="material-symbols-rounded">public</span></div><div class="grow"><h3>B · Societal &amp; global issues — 10</h3><p>B1, scored 0–5 × 2. Converted to <b class="green">1 mark</b>.</p></div></div>
+      <div class="card amber row" style="align-items:center;gap:22px"><div class="icon-badge amber"><span class="material-symbols-rounded">record_voice_over</span></div><div class="grow"><h3>C · Oral presentation — 30</h3><p>C1–C6, each scored 0–5 × 1. Converted to <b class="amber">3 marks</b>.</p></div></div>
+      <div class="step small muted"><span class="material-symbols-rounded" style="vertical-align:-5px;color:var(--amber)">priority_high</span> Score <b>0 = "Not present"</b>. If a criterion never appears in your talk, the examiner has nothing to score.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-rubric-explore" data-title="Explore every criterion" data-section="01 · The rubric" data-rubric="A1 A2 A3 A4 A5 A6 B1 C1 C2 C3 C4 C5 C6">
+  <div class="kicker">Interactive · click a criterion</div>
+  <h2 style="font-size:46px;margin-bottom:18px">What does a <span class="green">5</span> look like — and a <span class="red">1</span>?</h2>
+  <div class="row grow" style="gap:26px;min-height:0">
+    <div class="rubric-cards" id="rubricCards" style="width:820px;align-content:start"></div>
+    <div class="card rdetail grow" id="rubricDetail"></div>
+  </div>
+</section>
+
+<section class="slide" id="s-golden" data-title="The golden rule" data-section="01 · The rubric" data-rubric="A3 A4 A5 A6 B1">
+  <div class="col grow center" style="gap:30px">
+    <div class="icon-badge red" style="width:110px;height:110px;border-radius:30px"><span class="material-symbols-rounded anim-wiggle" style="font-size:64px">visibility_off</span></div>
+    <h2 style="font-size:76px;margin:0">Not presented = <span class="red">not marked</span></h2>
+    <p class="lead" style="max-width:1150px">Examiners mark what they <b>see and hear</b> in your viva — not what is hidden in your report. Every criterion needs its own <b class="aqua">visible evidence</b> on a slide.</p>
+    <div class="row step" style="gap:18px">
+      <div class="card red" style="width:430px;text-align:left"><h3 class="red">Common "zero" traps</h3><p>No societal / SDG slide (B1) · no references slide (A4) · flowchart too small to read (A5) · results shown without discussion (A6)</p></div>
+      <div class="card green" style="width:430px;text-align:left"><h3 class="green">The fix</h3><p>Before your viva, tick every criterion on the <b>rubric checklist</b> at the end of today's talk.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-calc" data-title="Marks calculator" data-section="01 · The rubric" data-rubric="A1 A2 A3 A4 A5 A6 B1 C1 C2 C3 C4 C5 C6">
+  <div class="kicker">Interactive · what-if calculator</div>
+  <h2 style="font-size:46px;margin-bottom:16px">Watch what <span class="red">forgetting one slide</span> costs you</h2>
+  <div class="row grow" id="calc" style="gap:40px;min-height:0">
+    <div class="card" style="width:640px;padding:18px 26px"><div id="calcRows"></div>
+      <div class="row" style="gap:10px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn ghost" data-preset="avg">All average (3)</button>
+        <button class="btn" data-preset="all5">All excellent (5)</button>
+        <button class="btn amber" data-preset="miss">All 5 but forgot B1, A4, A6</button>
+      </div>
+    </div>
+    <div class="col grow" style="gap:20px;justify-content:center">
+      <div><div class="row" style="justify-content:space-between"><b class="aqua">A · Knowledge depth</b><span id="cA"></span></div><div class="bar"><i id="bA" style="background:var(--aqua)"></i></div></div>
+      <div><div class="row" style="justify-content:space-between"><b class="green">B · Societal &amp; global</b><span id="cB"></span></div><div class="bar"><i id="bB" style="background:var(--green)"></i></div></div>
+      <div><div class="row" style="justify-content:space-between"><b class="amber">C · Oral presentation</b><span id="cC"></span></div><div class="bar"><i id="bC" style="background:var(--amber)"></i></div></div>
+      <div class="card aqua center col" style="margin-top:10px"><div class="muted">Viva mark</div><div class="big-score"><span id="cTot">0</span><span style="font-size:44px" class="muted"> / 10</span></div><div class="tiny muted">(A/60 × 6) + (B/10 × 1) + (C/30 × 3) — formula from the official rubric</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-rubric-map" data-title="Rubric → slide map" data-section="01 · The rubric" data-rubric="A1 A2 A3 A4 A5 A6 B1 C1 C2 C3 C4 C5 C6">
+  <div class="kicker">Map every criterion to evidence</div>
+  <h2 style="font-size:46px;margin-bottom:16px">Where does each criterion <span class="hl">live</span> in your viva?</h2>
+  <table class="t reveal-up">
+    <tr><th style="width:110px">Rubric</th><th>What examiners look for</th><th>Show it on…</th></tr>
+    <tr><td><b class="aqua">A3</b></td><td>Problem statement, objectives, scope understood and linked</td><td>Problem statement · Objectives · Scope slides</td></tr>
+    <tr><td><b class="aqua">A4</b></td><td>&gt;10 quality, related, recent references</td><td>SoTA table · Research gap · References slide</td></tr>
+    <tr><td><b class="aqua">A5</b></td><td>Appropriate method linked to background + clear flowchart</td><td>Methodology · Block diagram · Flowchart slides</td></tr>
+    <tr><td><b class="aqua">A6</b></td><td>Results critically discussed</td><td>Results &amp; discussion slides</td></tr>
+    <tr><td><b class="aqua">A2</b></td><td>Theory mapped to practical problem solving</td><td>Design justification on methodology slides · Q&amp;A</td></tr>
+    <tr><td><b class="green">B1</b></td><td>Societal, health, safety, legal, cultural issues · SDGs · standards</td><td>A dedicated societal &amp; global issues slide</td></tr>
+    <tr><td><b class="amber">C2</b></td><td>Creative, effective visual aids</td><td>Every slide (design quality)</td></tr>
+    <tr><td><b class="aqua">A1</b> <b class="amber">C1 C3–C6</b></td><td>Answers, clarity, timing, confidence, attire, feedback</td><td>Your delivery and Q&amp;A — prepare backup slides</td></tr>
+  </table>
+</section>
+
+<!-- =========================================================
+     02 STRUCTURE
+     ========================================================= -->
+<section class="slide divider" id="s-div-structure" data-title="02 · Structure" data-section="02 · Structure">
+  <div class="row" style="align-items:center;gap:50px">
+    <div class="num">02</div>
+    <div class="reveal-up"><div class="kicker">Section</div><h2>Structure &amp; storyline</h2><p class="lead">A viva is a story: <b class="amber">problem</b> → <b class="aqua">solution</b> → <b class="green">proof</b> → <b>next steps</b>.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-structure" data-title="The 12-part storyline" data-section="02 · Structure" data-rubric="A3 A4 A5 A6 B1 C1 C3">
+  <div class="kicker">Recommended slide structure</div>
+  <h2 style="font-size:46px;margin-bottom:18px">12 parts · roughly <span class="hl">15–25 slides</span></h2>
+  <div class="grid-4 reveal-up" style="gap:14px">
+    <div class="card" style="padding:16px 18px"><b class="aqua">1 · Title</b><p class="small">Title, name, matric no., supervisor, programme</p></div>
+    <div class="card" style="padding:16px 18px"><b class="aqua">2 · Outline</b><p class="small">Roadmap of your talk</p></div>
+    <div class="card" style="padding:16px 18px"><b class="aqua">3 · Introduction</b><p class="small">Context and motivation</p></div>
+    <div class="card amber" style="padding:16px 18px"><b class="amber">4 · Problem statement</b><p class="small">Issue → evidence → impact → need</p></div>
+    <div class="card amber" style="padding:16px 18px"><b class="amber">5 · Objectives</b><p class="small">SMART, linked to problems</p></div>
+    <div class="card amber" style="padding:16px 18px"><b class="amber">6 · Scope</b><p class="small">Covered vs not covered</p></div>
+    <div class="card" style="padding:16px 18px"><b class="aqua">7 · Literature review</b><p class="small">SoTA table, key works, gap</p></div>
+    <div class="card" style="padding:16px 18px"><b class="aqua">8 · Methodology</b><p class="small">Block diagram, flowchart, design</p></div>
+    <div class="card" style="padding:16px 18px"><b class="aqua">9 · Results &amp; discussion</b><p class="small">Preliminary results + meaning</p></div>
+    <div class="card green" style="padding:16px 18px"><b class="green">10 · Societal &amp; global</b><p class="small">Issues, mitigation, SDGs</p></div>
+    <div class="card" style="padding:16px 18px"><b class="aqua">11 · Conclusion &amp; FYP2</b><p class="small">Objectives achieved, plan, Gantt</p></div>
+    <div class="card" style="padding:16px 18px"><b class="aqua">12 · References</b><p class="small">Plus backup slides for Q&amp;A</p></div>
+  </div>
+  <div class="card step" style="margin-top:20px;padding:16px 22px"><p style="font-size:22px"><span class="material-symbols-rounded" style="vertical-align:-6px;color:var(--amber)">tips_and_updates</span> One message per slide. If a slide needs more than <b>about 1 minute</b>, split it.</p></div>
+</section>
+
+<section class="slide" id="s-time" data-title="Time budget" data-section="02 · Structure" data-rubric="C3">
+  <div class="kicker">Time management · C3</div>
+  <h2 style="font-size:46px">A time budget for a <span class="hl">15-minute</span> slot</h2>
+  <p class="small muted" style="margin-top:-12px">Check your own allotted time with your coordinator and scale these proportions.</p>
+  <div class="col reveal-up" style="gap:12px;margin-top:10px">
+    <div class="row" style="align-items:center;gap:16px"><span style="width:300px">Title · outline · introduction</span><div class="bar grow" style="height:30px"><i style="width:13%;background:var(--aqua)"></i></div><b style="width:80px">2 min</b></div>
+    <div class="row" style="align-items:center;gap:16px"><span style="width:300px">Problem · objectives · scope</span><div class="bar grow" style="height:30px"><i style="width:20%;background:var(--amber)"></i></div><b style="width:80px">3 min</b></div>
+    <div class="row" style="align-items:center;gap:16px"><span style="width:300px">Literature review</span><div class="bar grow" style="height:30px"><i style="width:13%;background:var(--aqua)"></i></div><b style="width:80px">2 min</b></div>
+    <div class="row" style="align-items:center;gap:16px"><span style="width:300px">Methodology</span><div class="bar grow" style="height:30px"><i style="width:27%;background:var(--aqua-2)"></i></div><b style="width:80px">4 min</b></div>
+    <div class="row" style="align-items:center;gap:16px"><span style="width:300px">Results &amp; discussion</span><div class="bar grow" style="height:30px"><i style="width:13%;background:var(--green)"></i></div><b style="width:80px">2 min</b></div>
+    <div class="row" style="align-items:center;gap:16px"><span style="width:300px">Societal · conclusion · FYP2</span><div class="bar grow" style="height:30px"><i style="width:13%;background:var(--violet)"></i></div><b style="width:80px">2 min</b></div>
+  </div>
+  <div class="grid-3 step" style="margin-top:24px">
+    <div class="card"><h3><span class="material-symbols-rounded aqua" style="vertical-align:-5px">timer</span> Rehearse ×3</h3><p>With a timer, standing up, out loud.</p></div>
+    <div class="card"><h3><span class="material-symbols-rounded amber" style="vertical-align:-5px">flag</span> Checkpoints</h3><p>Know where you should be at minute 5 and 10.</p></div>
+    <div class="card"><h3><span class="material-symbols-rounded green" style="vertical-align:-5px">target</span> ±30 seconds</h3><p>Finishing on time is part of your mark.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-case" data-title="Meet our running case" data-section="02 · Structure">
+  <div class="kicker">Our running case for today</div>
+  <div class="row grow" style="gap:50px;align-items:center">
+    <div class="col grow reveal-up" style="gap:18px">
+      <h2 style="margin:0">Fuzzy<span class="hl">FishCare</span></h2>
+      <p class="lead">An ESP32-based intelligent aquaculture monitoring and water-quality control system using <b class="aqua">Mamdani fuzzy logic</b> for small-scale catfish farming.</p>
+      <div class="row" style="gap:10px;flex-wrap:wrap"><span class="pill">ESP32</span><span class="pill">pH · turbidity · TDS</span><span class="pill amber">Mamdani FIS</span><span class="pill green">Wokwi + Blynk</span><span class="pill">FYP1 · simulation</span></div>
+      <div class="card" style="margin-top:6px"><p style="font-size:22px">For every section we will look at a <b class="red">weak</b> slide and a <b class="green">best</b> slide <b>for the same project</b>. Spot the mistakes before I reveal them.</p></div>
+      <div class="tiny muted">Case adapted from an FKTEN FYP1 project. The weak and best slides were designed for this talk.</div>
+    </div>
+    <div class="col center reveal-up" style="width:440px;gap:16px">
+      <div class="icon-badge" style="width:220px;height:220px;border-radius:60px"><span class="material-symbols-rounded anim-swim" style="font-size:150px">set_meal</span></div>
+      <div class="row" style="gap:12px"><span class="material-symbols-rounded anim-bob aqua" style="font-size:44px">water_drop</span><span class="material-symbols-rounded anim-pulse amber" style="font-size:44px">sensors</span><span class="material-symbols-rounded anim-bob green" style="font-size:44px">dashboard</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     03 DESIGN
+     ========================================================= -->
+<section class="slide divider" id="s-div-design" data-title="03 · Slide design" data-section="03 · Slide design" data-rubric="C2">
+  <div class="row" style="align-items:center;gap:50px">
+    <div class="num">03</div>
+    <div class="reveal-up"><div class="kicker">Section</div><h2>Slide design essentials</h2><p class="lead">If they cannot read it, they cannot mark it. <span class="amber">(C2 · visual aid creativity)</span></p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-contrast" data-title="Colour & contrast" data-section="03 · Slide design" data-rubric="C2">
+  <div class="kicker">Rule 1 · Contrast</div>
+  <h2 style="font-size:48px">No <span class="red">dark-on-dark</span>. No <span class="red">light-on-light</span>.</h2>
+  <div class="grid-4 reveal-up" style="gap:16px">
+    <div class="contrast-tile" data-fg="#2c3e75" data-bg="#1b1b2a" style="background:#1b1b2a;color:#2c3e75">Navy on black<span class="ratio"></span></div>
+    <div class="contrast-tile" data-fg="#f4e04d" data-bg="#ffffff" style="background:#ffffff;color:#f4e04d">Yellow on white<span class="ratio"></span></div>
+    <div class="contrast-tile" data-fg="#e53935" data-bg="#43a047" style="background:#43a047;color:#e53935">Red on green<span class="ratio"></span></div>
+    <div class="contrast-tile" data-fg="#9e9e9e" data-bg="#bdbdbd" style="background:#bdbdbd;color:#9e9e9e">Grey on grey<span class="ratio"></span></div>
+    <div class="contrast-tile" data-fg="#ffffff" data-bg="#0b1f3a" style="background:#0b1f3a;color:#ffffff">White on navy<span class="ratio"></span></div>
+    <div class="contrast-tile" data-fg="#0b1f3a" data-bg="#ffffff" style="background:#ffffff;color:#0b1f3a">Navy on white<span class="ratio"></span></div>
+    <div class="contrast-tile" data-fg="#111827" data-bg="#ffb547" style="background:#ffb547;color:#111827">Black on amber<span class="ratio"></span></div>
+    <div class="contrast-tile" data-fg="#2ee6d6" data-bg="#050f22" style="background:#050f22;color:#2ee6d6">Aqua on deep navy<span class="ratio"></span></div>
+  </div>
+  <div class="row step" style="gap:20px;margin-top:22px">
+    <div class="card grow"><h3>Aim for a contrast ratio of <span class="green">4.5 : 1</span> or more</h3><p>That is the WCAG guideline for normal text. Projectors wash colours out, so go even higher.</p></div>
+    <div class="card grow"><h3>Colour is not the only signal</h3><p>About 1 in 12 men has red–green colour blindness. Add labels, icons or patterns.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-fonts" data-title="Font size & type" data-section="03 · Slide design" data-rubric="C2">
+  <div class="kicker">Rule 2 · Fonts · interactive</div>
+  <h2 style="font-size:48px;margin-bottom:16px">The <span class="hl">back-row test</span></h2>
+  <div class="row grow" style="gap:36px;min-height:0">
+    <div class="col" style="width:640px;gap:14px">
+      <div class="size-demo" id="sizeDemo"><div class="szh" style="font-family:Poppins;font-weight:700">Problem Statement</div><div class="sz" style="margin-top:8px">Manual pH checking only — turbidity and TDS are not monitored continuously.</div></div>
+      <div class="calc-row" style="grid-template-columns:150px 1fr 80px"><b>Font size</b><input type="range" id="sizeRange" min="10" max="40" value="14"><span id="sizeLbl"></span></div>
+      <div class="calc-row" style="grid-template-columns:150px 1fr 80px"><b>Your seat</b><input type="range" id="distRange" min="2" max="12" value="8"><span id="distLbl"></span></div>
+      <div id="sizeVerdict"></div>
+    </div>
+    <div class="col grow reveal-up" style="gap:14px">
+      <div class="card green"><h3 class="green">Sizes that work</h3><p>Titles <b>32–44 pt</b> · body <b>24–28 pt</b> · never below <b>18 pt</b> (even for labels and table text).</p></div>
+      <div class="card green"><h3 class="green">Readable fonts</h3><p style="font-family:Inter">Inter · Calibri · Arial · <span style="font-family:Poppins">Poppins</span> · Montserrat · Segoe UI</p></div>
+      <div class="card red"><h3 class="red">Avoid</h3><p><span style="font-family:'Brush Script MT',cursive;font-size:28px">Script fonts</span> · <span style="font-family:'Comic Sans MS',cursive">Comic Sans</span> · <span style="font-family:Impact">IMPACT</span> · ALL CAPS PARAGRAPHS · more than 2 font families</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-text" data-title="Less text, more meaning" data-section="03 · Slide design" data-rubric="C2 C1">
+  <div class="kicker">Rule 3 · Text</div>
+  <h2 style="font-size:48px">Your slide is a <span class="hl">billboard</span>, not a report page</h2>
+  <div class="grid-2 grow reveal-up" style="align-items:stretch">
+    <div class="card red col" style="gap:10px"><span class="pill red" style="align-self:flex-start">Report page</span>
+      <p style="font-size:15px;line-height:1.35;color:#cfdcec">Limited manual water quality monitoring is one of the main issues in small-scale aquaculture practice. Based on the observation conducted at the farm, the current catfish farming practice mainly depends on manual checking using a pH meter, while other important parameters such as turbidity, Total Dissolved Solids (TDS), temperature, and water level are not continuously monitored. This creates a limitation because water quality can change due to fish waste, leftover feed, suspended particles, and dissolved substances. If these changes are not detected early, the water condition may deteriorate and increase stress to the fish…</p>
+      <p class="small red mt-auto">Audience reads instead of listening. You end up reading the slide aloud.</p></div>
+    <div class="card green col" style="gap:14px"><span class="pill green" style="align-self:flex-start">Billboard</span>
+      <div class="row" style="gap:14px;align-items:center"><div class="icon-badge red"><span class="material-symbols-rounded">science</span></div><p style="margin:0"><b>Only pH</b> is checked — manually</p></div>
+      <div class="row" style="gap:14px;align-items:center"><div class="icon-badge amber"><span class="material-symbols-rounded">visibility_off</span></div><p style="margin:0">Turbidity &amp; TDS <b>not monitored</b></p></div>
+      <div class="row" style="gap:14px;align-items:center"><div class="icon-badge red"><span class="material-symbols-rounded">sentiment_stressed</span></div><p style="margin:0">Late detection → <b>fish stress</b></p></div>
+      <p class="small green mt-auto">Keywords on screen. The full sentences come from <b>your mouth</b>.</p></div>
+  </div>
+  <div class="row step" style="gap:14px;margin-top:16px"><span class="pill">One idea per slide</span><span class="pill">≈ 6 lines × 6 words</span><span class="pill">Highlight the key number</span><span class="pill">Put details in backup slides</span></div>
+</section>
+
+<section class="slide" id="s-visuals" data-title="Diagrams, photos & icons" data-section="03 · Slide design" data-rubric="C2 A5">
+  <div class="kicker">Rule 4 · Visuals</div>
+  <h2 style="font-size:48px">Show, don't tell</h2>
+  <div class="grid-4 grow reveal-up" style="align-content:center">
+    <div class="card"><div class="icon-badge"><span class="material-symbols-rounded anim-pulse">schema</span></div><h3 style="margin-top:14px">Diagrams</h3><p>Block diagrams and flowcharts beat paragraphs. Redraw them big and clean (draw.io, Canva).</p></div>
+    <div class="card"><div class="icon-badge green"><span class="material-symbols-rounded anim-bob">photo_camera</span></div><h3 style="margin-top:14px">Real photos</h3><p>Site visit, prototype, test set-up. Real evidence builds trust.</p></div>
+    <div class="card"><div class="icon-badge amber"><span class="material-symbols-rounded anim-wiggle">emoji_objects</span></div><h3 style="margin-top:14px">Icons &amp; animated icons</h3><p>One consistent style. Use motion to guide attention, not to decorate.</p></div>
+    <div class="card"><div class="icon-badge"><span class="material-symbols-rounded anim-bob">insights</span></div><h3 style="margin-top:14px">Charts</h3><p>Label axes and units. Highlight the one bar or point that matters.</p></div>
+  </div>
+  <div class="card amber step" style="margin-top:18px"><p style="font-size:22px"><span class="material-symbols-rounded" style="vertical-align:-6px;color:var(--amber)">smart_toy</span> <b>AI-generated images:</b> fine for concept illustrations, but label them, keep them high-resolution, and <b>never</b> use AI images as "results" or "prototype photos".</p></div>
+</section>
+
+<section class="slide" id="s-layout" data-title="Layout & colour system" data-section="03 · Slide design" data-rubric="C2">
+  <div class="kicker">Rule 5 · Layout</div>
+  <h2 style="font-size:48px">Consistency looks <span class="hl">professional</span></h2>
+  <div class="row grow" style="gap:36px;align-items:center">
+    <div class="col reveal-up" style="width:520px;gap:16px">
+      <div class="card"><h3>60 · 30 · 10 colour rule</h3>
+        <div class="row" style="height:60px;border-radius:12px;overflow:hidden;margin:12px 0"><div style="flex:6;background:#ffffff"></div><div style="flex:3;background:#0b1f3a"></div><div style="flex:1;background:#0e8f86"></div></div>
+        <p>60% background · 30% main colour · 10% accent for what matters.</p></div>
+      <div class="card"><h3>Pick 2–3 colours</h3><p>Use your faculty or university colours, or one palette from coolors.co. Use them on every slide.</p></div>
+    </div>
+    <div class="grid-2 grow reveal-up" style="gap:16px">
+      <div class="card"><h3><span class="material-symbols-rounded aqua" style="vertical-align:-5px">grid_view</span> Grid &amp; alignment</h3><p>Line things up. Equal margins. Nothing floating randomly.</p></div>
+      <div class="card"><h3><span class="material-symbols-rounded aqua" style="vertical-align:-5px">crop_free</span> White space</h3><p>Empty space is not wasted. It makes the key point stand out.</p></div>
+      <div class="card"><h3><span class="material-symbols-rounded aqua" style="vertical-align:-5px">tag</span> Slide numbers</h3><p>Examiners say "go back to slide 9" — help them.</p></div>
+      <div class="card"><h3><span class="material-symbols-rounded aqua" style="vertical-align:-5px">animation</span> Purposeful animation</h3><p>Reveal step by step to pace your story. No spinning, bouncing bullets.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-design-flip" data-title="Design: don't → do" data-section="03 · Slide design" data-rubric="C2">
+  <div class="kicker">Interactive · tap a card to fix it</div>
+  <div class="row" style="justify-content:space-between;align-items:center"><h2 style="font-size:48px;margin:0">Don't <span class="muted">→</span> <span class="green">Do</span></h2><button class="btn" data-flip-all><span class="material-symbols-rounded">flip</span>Flip all</button></div>
+  <div class="grid-4 grow" style="align-content:center;margin-top:16px">
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Dark text on a dark background</p></div><div class="face back"><span class="lbl">Do</span><p>Light on dark or dark on light, ratio ≥ 4.5 : 1</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>12 pt text to "fit everything"</p></div><div class="face back"><span class="lbl">Do</span><p>24 pt+ body. Move details to backup slides</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Screenshot of a full report table</p></div><div class="face back"><span class="lbl">Do</span><p>Rebuild the table with only the key rows, and highlight one</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>A different template on every slide</p></div><div class="face back"><span class="lbl">Do</span><p>One master layout, same title position, same colours</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Blurry, stretched, watermarked images</p></div><div class="face back"><span class="lbl">Do</span><p>High-resolution images, keep aspect ratio, credit the source</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Busy photo behind your text</p></div><div class="face back"><span class="lbl">Do</span><p>Plain background, or a dark overlay behind the text</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Every bullet flies in with a sound effect</p></div><div class="face back"><span class="lbl">Do</span><p>Simple fade or appear, only to pace your explanation</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Graph with no axis labels or units</p></div><div class="face back"><span class="lbl">Do</span><p>Title, axis labels, units, and a one-line takeaway</p></div></div></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     04 SECTION BY SECTION
+     ========================================================= -->
+<section class="slide divider" id="s-div-sections" data-title="04 · Section by section" data-section="04 · Section by section">
+  <div class="row" style="align-items:center;gap:50px">
+    <div class="num">04</div>
+    <div class="reveal-up"><div class="kicker">Section</div><h2>Build each section</h2><p class="lead">How-to → <span class="red">weak</span> example → <span class="green">best</span> example, all using <b class="aqua">FuzzyFishCare</b>.</p>
+      <div class="chips"><span class="pill red"><span class="material-symbols-rounded">search</span>Click the weak slide to spot mistakes</span></div></div>
+  </div>
+</section>
+
+<!-- TITLE SLIDE W/B -->
+<section class="slide wb" id="s-wb-title" data-title="Title slide: weak vs best" data-section="04 · Section by section" data-rubric="C2 C1">
+  <div class="kicker">Section 1 · Title slide</div>
+  <div class="wb-toolbar"><div class="seg"><button class="weak" data-v="weak"><span class="material-symbols-rounded">thumb_down</span>Weak</button><button class="best" data-v="best"><span class="material-symbols-rounded">thumb_up</span>Best</button></div><span class="found-counter">Mistakes found: <b></b></span><button class="btn ghost reveal-all">Reveal all</button></div>
+  <div class="wb-area">
+    <div class="frame">
+      <div class="v ms-weak" data-v="weak" style="background:linear-gradient(135deg,#2a1f4f,#11131f);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <span class="mistake" style="padding:4px"><h4 style="font-size:24px">fyp1 presentation</h4></span>
+        <span class="mistake" style="padding:4px;max-width:720px"><p style="font-size:13px">DEVELOPMENT OF AN ESP32-BASED INTELLIGENT AQUACULTURE MONITORING AND WATER QUALITY CONTROL SYSTEM USING FUZZY LOGIC FOR SMALL-SCALE CATFISH FARMING APPLICATION IN TAMAN DESA ASNAF</p></span>
+        <span class="mistake" style="padding:4px;margin-top:10px"><p class="loud">BY: ME</p></span>
+        <span class="mistake" style="padding:6px;margin-top:10px"><p style="font-size:30px">🐟🐠🐡🦈💧💧💧🌊</p></span>
+      </div>
+      <div class="v ms-best" data-v="best" style="display:flex;flex-direction:column;justify-content:center">
+        <div style="position:absolute;right:30px;top:24px;background:#fff"><img src="assets/unimap-logo.png" style="height:44px" alt=""></div>
+        <div class="tag">NMK30004 · Final Year Project I · Viva</div>
+        <h4 style="font-size:46px;line-height:1.05;margin:10px 0 6px">FuzzyFishCare</h4>
+        <p style="font-size:20px;max-width:640px;color:#24364f">ESP32-Based Intelligent Aquaculture Monitoring &amp; Water Quality Control Using Fuzzy Logic for Small-Scale Catfish Farming</p>
+        <div style="display:flex;gap:30px;margin-top:22px"><div class="bx"><b>Student Name</b><br><span style="font-size:14px">Matric No. · Programme</span></div><div class="bx"><b>Supervisor</b><br><span style="font-size:14px">Name &amp; title</span></div><div class="bx"><b>Date</b><br><span style="font-size:14px">Viva date</span></div></div>
+        <div style="position:absolute;right:40px;bottom:40px;font-size:90px;color:#0e8f86;opacity:.15" class="material-symbols-rounded">set_meal</div>
+      </div>
+    </div>
+    <div class="wb-notes">
+      <div class="note col" data-v="weak" style="gap:8px"><h3 class="red">What's wrong?</h3>
+        <ol class="mlist"><li><b>No context</b> — "fyp1 presentation" in a hard-to-read script font</li><li><b>Wall of CAPS</b> — full title, tiny, all caps</li><li><b>Missing identity</b> — no name, matric no., supervisor, programme</li><li><b>Clip-art clutter</b> — emojis instead of a clean visual</li></ol>
+        <p class="small muted">Also: dark text on a dark gradient, no university logo.</p></div>
+      <div class="note col" data-v="best" style="gap:10px"><h3 class="green">Why it works</h3>
+        <ul class="clean"><li><span class="material-symbols-rounded">check_circle</span><span class="small">Short project name first, full title second</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Name, matric no., supervisor, date clearly grouped</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Logo on white, high contrast, one subtle visual</span></li></ul>
+        <div class="card" style="padding:14px 18px"><p class="small"><b class="amber">Say it:</b> "Good morning. I am ___, and my project is FuzzyFishCare…" — memorise your first 30 seconds.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="slide" id="s-howto-intro" data-title="How to: introduction" data-section="04 · Section by section" data-rubric="A3 C1">
+  <div class="kicker">Section 2 · Introduction · how-to</div>
+  <h2 style="font-size:48px">Hook them in <span class="hl">60 seconds</span></h2>
+  <div class="flow reveal-up" style="margin:20px 0 30px">
+    <div class="node"><b>Context</b>Why does this field matter?</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node"><b>Current practice</b>What do people do now?</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node"><b>Weakness</b>What goes wrong?</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node"><b>Your idea</b>One sentence</div>
+  </div>
+  <div class="grid-3 step">
+    <div class="card"><h3>Use real evidence</h3><p>A site visit, interview or photo is gold. It proves the problem is real.</p></div>
+    <div class="card"><h3>One visual per idea</h3><p>Pictures of the farm, the pH meter, the pond, not paragraphs.</p></div>
+    <div class="card"><h3>End with a bridge</h3><p>"This leads to three problems…" — then move to the problem statement.</p></div>
+  </div>
+</section>
+
+<section class="slide wb" id="s-wb-intro" data-title="Introduction: weak vs best" data-section="04 · Section by section" data-rubric="A3 C2">
+  <div class="kicker">Section 2 · Introduction</div>
+  <div class="wb-toolbar"><div class="seg"><button class="weak" data-v="weak"><span class="material-symbols-rounded">thumb_down</span>Weak</button><button class="best" data-v="best"><span class="material-symbols-rounded">thumb_up</span>Best</button></div><span class="found-counter">Mistakes found: <b></b></span><button class="btn ghost reveal-all">Reveal all</button></div>
+  <div class="wb-area">
+    <div class="frame">
+      <div class="v ms-weak" data-v="weak">
+        <span class="mistake" style="display:inline-block;padding:2px 6px"><h4>Introduction</h4></span>
+        <span class="mistake" style="display:block;padding:4px"><p>Aquaculture is the farming of aquatic organisms such as fish, crustaceans, molluscs and aquatic plants. It is one of the fastest growing food production sectors in the world. According to many studies aquaculture is very important for food security. Fish need good water to live. Water quality is very important. The water quality can be affected by many factors such as fish waste, leftover feed, suspended particles, dissolved substances, and changes in pH level. In conventional small scale farming practice, farmers often depend on visual observation, manual testing, and scheduled water replacement. Although this method is simple, it may not be able to detect gradual changes in water condition at an early stage. Recent developments in Internet of Things (IoT) technology have made it possible to monitor water quality parameters in real time using sensors, microcontrollers, and online dashboards. Fuzzy logic was introduced by Lotfi Zadeh in 1965 and is used in many applications such as washing machines, air conditioners and cameras…</p></span>
+        <span class="mistake" style="display:inline-block;padding:2px"><p class="ylw" style="font-size:11px">(source: internet)</p></span>
+        <span class="mistake" style="display:block;padding:4px;margin-top:6px"><p class="loud">FUZZY LOGIC IS THE BEST!!!</p></span>
+      </div>
+      <div class="v ms-best" data-v="best">
+        <div class="tag">Introduction</div><h4>Small-scale catfish farms still manage water by routine</h4>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px">
+          <div class="bx"><span class="material-symbols-rounded accent" style="font-size:34px">set_meal</span><p><b>Water quality = fish health</b><br>pH, turbidity and dissolved solids affect stress, growth and disease.</p></div>
+          <div class="bx"><span class="material-symbols-rounded warn" style="font-size:34px">location_on</span><p><b>Site visit · Taman Desa Asnaf</b><br>Only a handheld pH meter. Water changed every 3 days by routine.</p></div>
+          <div class="bx"><span class="material-symbols-rounded accent" style="font-size:34px">lightbulb</span><p><b>Opportunity</b><br>Low-cost IoT sensing + fuzzy decisions that act on the <i>actual</i> water condition.</p></div>
+        </div>
+        <p style="margin-top:10px;font-size:16px"><span class="accent">→</span> FuzzyFishCare monitors the pond continuously and decides <b>when and how much</b> water to exchange.</p>
+        <div class="foot"><span>FuzzyFishCare · FYP1 Viva</span><span>3</span></div>
+      </div>
+    </div>
+    <div class="wb-notes">
+      <div class="note col" data-v="weak" style="gap:8px"><h3 class="red">What's wrong?</h3>
+        <ol class="mlist"><li><b>Script title font</b> — hard to read, unprofessional</li><li><b>Textbook paragraph</b> — generic facts, tiny text, no story</li><li><b>"source: internet"</b> — not a citation</li><li><b>Unsupported claim</b> — "the best" without evidence</li></ol></div>
+      <div class="note col" data-v="best" style="gap:10px"><h3 class="green">Why it works</h3>
+        <ul class="clean"><li><span class="material-symbols-rounded">check_circle</span><span class="small">The title is a <b>message</b>, not just "Introduction"</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Context → real site evidence → opportunity</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Ends with one sentence about the project</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM STATEMENT -->
+<section class="slide" id="s-howto-ps" data-title="How to: problem statement" data-section="04 · Section by section" data-rubric="A3 A2">
+  <div class="kicker">Section 3 · Problem statement · how-to</div>
+  <h2 style="font-size:48px">Use the <span class="hl">problem chain</span></h2>
+  <div class="flow reveal-up" style="margin:16px 0 26px;justify-content:center">
+    <div class="node" style="border-color:var(--red)"><b style="color:var(--red)">Issue</b>What is wrong?</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node" style="border-color:var(--amber)"><b style="color:var(--amber)">Evidence</b>How do you know?<br><span class="tiny muted">site visit, data, citation</span></div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node" style="border-color:var(--violet)"><b style="color:var(--violet)">Impact</b>So what?<br><span class="tiny muted">cost, safety, loss</span></div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node" style="border-color:var(--green)"><b style="color:var(--green)">Need</b>What must be solved?</div>
+  </div>
+  <div class="grid-3 step">
+    <div class="card"><h3>2–3 problems</h3><p>Each one becomes an objective. Keep them specific and separate.</p></div>
+    <div class="card"><h3>Problem ≠ solution</h3><p>"There is no IoT system" is a disguised solution. Describe the <b>pain</b>, not your answer.</p></div>
+    <div class="card"><h3>Cite or observe</h3><p>Every problem needs a source: your site visit, data or a reference.</p></div>
+  </div>
+</section>
+
+<section class="slide wb" id="s-wb-ps" data-title="Problem statement: weak vs best" data-section="04 · Section by section" data-rubric="A3 C2">
+  <div class="kicker">Section 3 · Problem statement</div>
+  <div class="wb-toolbar"><div class="seg"><button class="weak" data-v="weak"><span class="material-symbols-rounded">thumb_down</span>Weak</button><button class="best" data-v="best"><span class="material-symbols-rounded">thumb_up</span>Best</button></div><span class="found-counter">Mistakes found: <b></b></span><button class="btn ghost reveal-all">Reveal all</button></div>
+  <div class="wb-area">
+    <div class="frame">
+      <div class="v ms-weak" data-v="weak" style="background:#14202b">
+        <h4>Problem Statement</h4>
+        <ul style="padding-left:18px">
+          <li><span class="mistake" style="padding:2px">Fish die because the water is dirty.</span></li>
+          <li><span class="mistake" style="padding:2px">There is no IoT fuzzy logic system for catfish ponds.</span></li>
+          <li><span class="mistake" style="padding:2px">Farmers are lazy to check water.</span></li>
+          <li>Water quality is important.</li>
+        </ul>
+        <span class="mistake" style="display:block;padding:4px;margin-top:20px"><p style="color:#1c2a36;font-size:12px">(no reference, no photo, no data — just statements)</p></span>
+      </div>
+      <div class="v ms-best" data-v="best">
+        <div class="tag">Problem statement</div><h4>Three problems found at the farm</h4>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <div class="bx"><b>P1 · Limited monitoring</b><p>Only pH is checked, manually. Turbidity, TDS and level are not tracked.</p><p class="warn" style="font-size:14px">→ Late detection, fish stress</p><p style="font-size:12px;color:#7a8ca3">Site visit; Mramba &amp; Kahindi (2023)</p></div>
+          <div class="bx"><b>P2 · Fixed-schedule water change</b><p>Water replaced every 3 days regardless of condition.</p><p class="warn" style="font-size:14px">→ Wasted water &amp; power, or delayed action</p><p style="font-size:12px;color:#7a8ca3">Site visit observation</p></div>
+          <div class="bx"><b>P3 · No intelligent decision</b><p>Fixed thresholds cannot handle gradual, overlapping changes.</p><p class="warn" style="font-size:14px">→ Wrong or late control action</p><p style="font-size:12px;color:#7a8ca3">Flores-Iwasaki et al. (2025)</p></div>
+        </div>
+        <p style="margin-top:14px;font-size:17px"><span class="accent">Need:</span> a low-cost system that evaluates pH, turbidity &amp; TDS together and decides the water exchange action.</p>
+        <div class="foot"><span>FuzzyFishCare · FYP1 Viva</span><span>4</span></div>
+      </div>
+    </div>
+    <div class="wb-notes">
+      <div class="note col" data-v="weak" style="gap:8px"><h3 class="red">What's wrong?</h3>
+        <ol class="mlist"><li><b>Vague</b> — "dirty water" is not measurable</li><li><b>Disguised solution</b> — stating your system is missing is not a problem</li><li><b>Blaming users</b> — unprofessional and unproven</li><li><b>No evidence</b> — no site data, no citation; dark-on-dark text</li></ol></div>
+      <div class="note col" data-v="best" style="gap:10px"><h3 class="green">Why it works</h3>
+        <ul class="clean"><li><span class="material-symbols-rounded">check_circle</span><span class="small">Each problem = issue + impact + source</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Numbered P1–P3 → will map to O1–O3</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Ends with a clear need statement</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section class="slide" id="s-howto-obj" data-title="How to: objectives" data-section="04 · Section by section" data-rubric="A3">
+  <div class="kicker">Section 4 · Objectives · how-to</div>
+  <h2 style="font-size:48px">SMART objectives, <span class="hl">linked</span> to problems</h2>
+  <div class="row grow" style="gap:30px;align-items:center">
+    <div class="grid-2 reveal-up" style="width:720px;gap:14px">
+      <div class="card"><h3 class="aqua">S · Specific</h3><p>Name the method and parameters.</p></div>
+      <div class="card"><h3 class="aqua">M · Measurable</h3><p>How will you know it worked?</p></div>
+      <div class="card"><h3 class="aqua">A · Achievable</h3><p>Realistic for FYP1 + FYP2.</p></div>
+      <div class="card"><h3 class="aqua">R · Relevant</h3><p>Solves a stated problem.</p></div>
+      <div class="card" style="grid-column:span 2"><h3 class="aqua">T · Time-bound</h3><p>Fits your FYP timeline (Gantt chart).</p></div>
+    </div>
+    <div class="col grow step" style="gap:14px">
+      <div class="card amber"><h3>Start with a strong verb</h3><p><b class="green">To design · To develop · To evaluate · To analyse</b></p><p style="margin-top:8px"><span class="red">Avoid:</span> to study · to learn · to understand · to make a good system</p></div>
+      <div class="card"><h3>2–3 objectives is ideal</h3><p>The last one should usually be about <b>evaluating</b> performance — that is what your results prove.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide quiz" id="s-quiz-obj" data-title="Quiz: which objective is SMART?" data-section="04 · Section by section" data-rubric="A3">
+  <div class="kicker">Quick quiz · shout the letter</div>
+  <h2 style="font-size:46px">Which objective is the <span class="hl">strongest</span>?</h2>
+  <div class="col reveal-up" style="gap:14px;max-width:1300px">
+    <button class="quiz-opt"><span class="lt">A</span>To study about fuzzy logic and water quality for fish.</button>
+    <button class="quiz-opt"><span class="lt">B</span>To make a smart and good aquaculture system using IoT.</button>
+    <button class="quiz-opt" data-right><span class="lt">C</span>To design a Mamdani fuzzy inference system using pH, turbidity and TDS as inputs to classify water quality into four levels.</button>
+    <button class="quiz-opt"><span class="lt">D</span>To help farmers so that fish will not die anymore.</button>
+  </div>
+  <div class="card green quiz-explain" style="margin-top:18px"><p style="font-size:22px"><b class="green">C wins:</b> specific method (Mamdani FIS), specific inputs (pH, turbidity, TDS), measurable output (4 levels). A is a learning activity, B is vague, D is a hope, not an objective.</p></div>
+</section>
+
+<section class="slide wb" id="s-wb-obj" data-title="Objectives: weak vs best" data-section="04 · Section by section" data-rubric="A3 C2">
+  <div class="kicker">Section 4 · Objectives</div>
+  <div class="wb-toolbar"><div class="seg"><button class="weak" data-v="weak"><span class="material-symbols-rounded">thumb_down</span>Weak</button><button class="best" data-v="best"><span class="material-symbols-rounded">thumb_up</span>Best</button></div><span class="found-counter">Mistakes found: <b></b></span><button class="btn ghost reveal-all">Reveal all</button></div>
+  <div class="wb-area">
+    <div class="frame">
+      <div class="v ms-weak" data-v="weak" style="background:#2b2b2b">
+        <h4>Objective</h4>
+        <ol style="padding-left:20px">
+          <li><span class="mistake" style="padding:2px">To study about fuzzy logic.</span></li>
+          <li><span class="mistake" style="padding:2px">To make a good monitoring system.</span></li>
+          <li><span class="mistake" style="padding:2px">To use ESP32, Blynk, Wokwi, pH sensor, turbidity sensor, TDS sensor, DS18B20, ultrasonic, servo, relay and pump.</span></li>
+          <li><span class="mistake" style="padding:2px">To help the farmer.</span></li>
+        </ol>
+        <p style="color:#3b3b3b;margin-top:30px">(no link to the problem statement)</p>
+      </div>
+      <div class="v ms-best" data-v="best">
+        <div class="tag">Objectives</div><h4>Each objective solves one problem</h4>
+        <div style="display:grid;grid-template-columns:200px 40px 1fr;gap:10px 8px;align-items:center">
+          <div class="bx"><b>P3</b> No intelligent decision</div><div class="arrow">→</div><div class="bx"><b>O1</b> To <span class="accent">design</span> a Mamdani FIS using pH, turbidity and TDS to classify water quality</div>
+          <div class="bx"><b>P1</b> Limited monitoring</div><div class="arrow">→</div><div class="bx"><b>O2</b> To <span class="accent">develop</span> an ESP32 IoT monitoring &amp; control system showing sensor readings, WQI, water level and status in real time</div>
+          <div class="bx"><b>P2</b> Fixed-schedule change</div><div class="arrow">→</div><div class="bx"><b>O3</b> To <span class="accent">evaluate</span> the fuzzy decision system against selected water conditions and system response</div>
+        </div>
+        <div class="foot"><span>FuzzyFishCare · FYP1 Viva</span><span>5</span></div>
+      </div>
+    </div>
+    <div class="wb-notes">
+      <div class="note col" data-v="weak" style="gap:8px"><h3 class="red">What's wrong?</h3>
+        <ol class="mlist"><li><b>Learning, not doing</b> — "to study"</li><li><b>Not measurable</b> — what is "good"?</li><li><b>A parts list</b> — components are scope/method, not objectives</li><li><b>A hope</b> — "help the farmer" cannot be tested</li></ol></div>
+      <div class="note col" data-v="best" style="gap:10px"><h3 class="green">Why it works</h3>
+        <ul class="clean"><li><span class="material-symbols-rounded">check_circle</span><span class="small">Design → develop → evaluate verbs</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Visible P → O mapping (examiners love this)</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">O3 sets up your results section</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOPE -->
+<section class="slide wb" id="s-wb-scope" data-title="Scope: weak vs best" data-section="04 · Section by section" data-rubric="A3 C2" data-start="best">
+  <div class="kicker">Section 5 · Scope &amp; limitations</div>
+  <div class="wb-toolbar"><div class="seg"><button class="weak" data-v="weak"><span class="material-symbols-rounded">thumb_down</span>Weak</button><button class="best" data-v="best"><span class="material-symbols-rounded">thumb_up</span>Best</button></div><span class="found-counter">Mistakes found: <b></b></span><button class="btn ghost reveal-all">Reveal all</button></div>
+  <div class="wb-area">
+    <div class="frame">
+      <div class="v ms-weak" data-v="weak" style="background:#1f2a1f">
+        <h4>Scope</h4>
+        <span class="mistake" style="display:block;padding:4px"><p>This project focuses on the development of a cost-effective intelligent aquaculture monitoring and water quality control system using fuzzy logic. The proposed system is designed for small-scale catfish farming applications and emphasizes real-time monitoring, fuzzy logic-based decision-making, and adaptive water exchange control…</p></span>
+        <span class="mistake" style="display:block;padding:4px"><p class="loud">THE SYSTEM CAN MONITOR ALL WATER PARAMETERS</p></span>
+        <span class="mistake" style="display:block;padding:4px"><p>(limitations not mentioned)</p></span>
+      </div>
+      <div class="v ms-best" data-v="best">
+        <div class="tag">Scope &amp; limitations</div><h4>What FuzzyFishCare covers — and what it does not</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="bx" style="border-color:#9fe0d6;background:#effaf8"><b class="accent">✓ Covered</b><ul style="margin:6px 0 0;padding-left:18px"><li>ESP32 controller, small-scale catfish pond</li><li>Fuzzy inputs: pH, turbidity, TDS</li><li>Temperature &amp; water level: monitoring only</li><li>Mamdani FIS → WQI → 4 drain actions</li><li>Wokwi simulation + Blynk dashboard (FYP1)</li></ul></div>
+          <div class="bx" style="border-color:#f3c9a8;background:#fff6ef"><b class="warn">✗ Not covered</b><ul style="margin:6px 0 0;padding-left:18px"><li>Dissolved oxygen, ammonia as inputs</li><li>Chemical dosing or water treatment</li><li>Large commercial farms</li><li>Hardware calibration &amp; real-pond test → <b>FYP2</b></li></ul></div>
+        </div>
+        <div class="foot"><span>FuzzyFishCare · FYP1 Viva</span><span>6</span></div>
+      </div>
+    </div>
+    <div class="wb-notes">
+      <div class="note col" data-v="weak" style="gap:8px"><h3 class="red">What's wrong?</h3>
+        <ol class="mlist"><li><b>Paragraph copied from the report</b></li><li><b>Over-claiming</b> — "all water parameters" invites tough questions</li><li><b>No limitations</b> — examiners will find them for you</li></ol></div>
+      <div class="note col" data-v="best" style="gap:10px"><h3 class="green">Why it works</h3>
+        <ul class="clean"><li><span class="material-symbols-rounded">check_circle</span><span class="small">Two columns: covered vs not covered</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Honest limits = credibility, and protects you in Q&amp;A</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">States what moves to FYP2</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- LITERATURE REVIEW -->
+<section class="slide" id="s-howto-lr" data-title="How to: literature review" data-section="04 · Section by section" data-rubric="A4">
+  <div class="kicker">Section 6 · Literature review · how-to · A4</div>
+  <h2 style="font-size:48px">Read everything. <span class="hl">Present the pattern.</span></h2>
+  <div class="row grow" style="gap:30px;align-items:center">
+    <div class="col reveal-up" style="width:620px;gap:14px">
+      <div class="card red row" style="gap:16px;align-items:center"><span class="material-symbols-rounded red" style="font-size:44px">do_not_disturb_on</span><p><b>Don't</b> show one slide per paper. 10 papers × 1 minute = your whole viva gone.</p></div>
+      <div class="card green row" style="gap:16px;align-items:center"><span class="material-symbols-rounded green" style="font-size:44px">table_chart</span><p><b>Do</b> group the works in a <b>state-of-the-art (SoTA) table</b> by approach.</p></div>
+      <div class="card green row" style="gap:16px;align-items:center"><span class="material-symbols-rounded green" style="font-size:44px">star</span><p><b>Highlight 2–3</b> of the most significant works.</p></div>
+      <div class="card green row" style="gap:16px;align-items:center"><span class="material-symbols-rounded green" style="font-size:44px">travel_explore</span><p><b>State the gap</b> your project fills, in one sentence.</p></div>
+    </div>
+    <div class="col grow step" style="gap:14px">
+      <div class="card aqua"><h3>Rubric A4 · score 5</h3><p>"More than 10 quality major references, highly related to the project, and the majority up to date."</p></div>
+      <div class="card"><h3>Show that you have them</h3><p>"Reviewed 10 related works (2021–2025)" on the slide, full list in references and a <b>backup slide</b> for each key paper.</p></div>
+      <div class="card amber"><h3>Quality sources</h3><p>Journals, conference papers, standards. Not blogs or random websites.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide wb" id="s-wb-lr" data-title="Literature review: weak vs best" data-section="04 · Section by section" data-rubric="A4 C2">
+  <div class="kicker">Section 6 · Literature review</div>
+  <div class="wb-toolbar"><div class="seg"><button class="weak" data-v="weak"><span class="material-symbols-rounded">thumb_down</span>Weak</button><button class="best" data-v="best"><span class="material-symbols-rounded">thumb_up</span>Best</button></div><span class="found-counter">Mistakes found: <b></b></span><button class="btn ghost reveal-all">Reveal all</button></div>
+  <div class="wb-area">
+    <div class="frame">
+      <div class="v ms-weak" data-v="weak" style="background:#0f1a2e">
+        <span class="mistake" style="display:inline-block;padding:2px"><h4>Literature Review (1/10)</h4></span>
+        <span class="mistake" style="display:block;padding:4px"><p><u>Paper 1: Advancing Aquaculture: Fuzzy Logic-Based Water Quality Monitoring and Maintenance System for Precision Aquaculture.</u> The authors developed a system using pH, temperature, TSS, hardness sensors with an aerator and freshwater motor. The system used fuzzy logic with many rules. The system achieved good accuracy during testing. The system was tested on a pond. The authors concluded that the system was useful. The limitation of the system is that it is expensive and complex. The system also did not use our parameters. In the future they want to add more sensors…</p></span>
+        <span class="mistake" style="display:block;padding:4px"><p style="font-size:9px">[screenshot of the paper's Figure 3 here — unreadable]</p><div style="height:120px;background:repeating-linear-gradient(45deg,#26324a,#26324a 4px,#1c263a 4px,#1c263a 8px);opacity:.6"></div></span>
+        <span class="mistake" style="display:inline-block;padding:2px"><p class="ylw">Next: Paper 2, Paper 3, Paper 4 … Paper 10 →</p></span>
+      </div>
+      <div class="v ms-best" data-v="best">
+        <div class="tag">Literature review · 10 works reviewed (2021–2025)</div><h4 style="font-size:24px">Monitoring is common — intelligent, affordable control is not</h4>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;color:#24364f">
+          <tr style="background:#e6f4f2"><th style="text-align:left;padding:6px">Approach</th><th style="text-align:left;padding:6px">Strength</th><th style="text-align:left;padding:6px">Limitation</th></tr>
+          <tr><td style="padding:6px;border-top:1px solid #dbe6f1"><b>IoT monitoring only</b> (NB-IoT, portable, low-cost sensors)</td><td style="padding:6px;border-top:1px solid #dbe6f1">Real-time remote data</td><td style="padding:6px;border-top:1px solid #dbe6f1">Displays readings, no decision</td></tr>
+          <tr><td style="padding:6px;border-top:1px solid #dbe6f1"><b>Threshold control</b></td><td style="padding:6px;border-top:1px solid #dbe6f1">Simple to build</td><td style="padding:6px;border-top:1px solid #dbe6f1">Rigid with overlapping changes</td></tr>
+          <tr><td style="padding:6px;border-top:1px solid #dbe6f1"><b>Machine learning</b> (prediction, AquaBot)</td><td style="padding:6px;border-top:1px solid #dbe6f1">Prediction, recommendation</td><td style="padding:6px;border-top:1px solid #dbe6f1">Needs datasets &amp; training</td></tr>
+          <tr style="background:#fff6e5"><td style="padding:6px;border-top:1px solid #dbe6f1"><b>Fuzzy logic</b> ★ precision-aquaculture FLS · ★ Mamdani IoT shrimp farm</td><td style="padding:6px;border-top:1px solid #dbe6f1">Handles uncertainty, explainable rules</td><td style="padding:6px;border-top:1px solid #dbe6f1">Often costly or different species/inputs</td></tr>
+        </table>
+        <div class="bx" style="margin-top:10px;border-color:#9fe0d6;background:#effaf8"><p style="font-size:15px"><b class="accent">Gap →</b> a low-cost ESP32 system that fuses pH, turbidity &amp; TDS with Mamdani fuzzy logic to decide water exchange for small-scale catfish farms.</p></div>
+        <div class="foot"><span>Full list: References + backup slides B1–B10</span><span>7</span></div>
+      </div>
+    </div>
+    <div class="wb-notes">
+      <div class="note col" data-v="weak" style="gap:8px"><h3 class="red">What's wrong?</h3>
+        <ol class="mlist"><li><b>"1 of 10"</b> — one slide per paper drains your time</li><li><b>Copied summary</b> — "good accuracy", no numbers, no comparison</li><li><b>Unreadable screenshot</b> of someone else's figure</li><li><b>No gap</b> — examiners still don't know why your project exists</li></ol></div>
+      <div class="note col" data-v="best" style="gap:10px"><h3 class="green">Why it works</h3>
+        <ul class="clean"><li><span class="material-symbols-rounded">check_circle</span><span class="small">Grouped by approach, strengths vs limits</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">★ marks the 2 most relevant works</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Gap sentence leads straight into your method</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">"10 works, 2021–2025" signals A4 quality</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section class="slide" id="s-howto-method" data-title="How to: methodology" data-section="04 · Section by section" data-rubric="A5 A2">
+  <div class="kicker">Section 7 · Methodology · how-to · A5</div>
+  <h2 style="font-size:48px">From <span class="hl">big picture</span> to detail</h2>
+  <div class="grid-4 reveal-up" style="gap:16px">
+    <div class="card"><div class="icon-badge"><span class="material-symbols-rounded">route</span></div><h3 style="margin-top:12px">1 · Overall approach</h3><p>e.g. Waterfall: requirements → design → development → testing → evaluation.</p></div>
+    <div class="card"><div class="icon-badge"><span class="material-symbols-rounded">developer_board</span></div><h3 style="margin-top:12px">2 · Block diagram</h3><p>Inputs → controller → outputs → IoT. One glance, whole system.</p></div>
+    <div class="card"><div class="icon-badge amber"><span class="material-symbols-rounded">account_tree</span></div><h3 style="margin-top:12px">3 · Flowchart</h3><p>Readable boxes, standard symbols, clear decisions (yes/no).</p></div>
+    <div class="card"><div class="icon-badge green"><span class="material-symbols-rounded">tune</span></div><h3 style="margin-top:12px">4 · Core design</h3><p>Your key technique: membership functions, rule base, defuzzification.</p></div>
+  </div>
+  <div class="row step" style="gap:18px;margin-top:22px">
+    <div class="card amber grow"><h3>Justify every choice (A2)</h3><p>"Why ESP32? Built-in Wi-Fi for IoT. Why fuzzy? Water quality changes gradually, not on/off."</p></div>
+    <div class="card grow"><h3>Link to objectives</h3><p>Label each part: "This achieves O1", "This achieves O2".</p></div>
+  </div>
+</section>
+
+<section class="slide wb" id="s-wb-method" data-title="Methodology: weak vs best" data-section="04 · Section by section" data-rubric="A5 A2 C2">
+  <div class="kicker">Section 7 · Methodology &amp; flowchart</div>
+  <div class="wb-toolbar"><div class="seg"><button class="weak" data-v="weak"><span class="material-symbols-rounded">thumb_down</span>Weak</button><button class="best" data-v="best"><span class="material-symbols-rounded">thumb_up</span>Best</button></div><span class="found-counter">Mistakes found: <b></b></span><button class="btn ghost reveal-all">Reveal all</button></div>
+  <div class="wb-area">
+    <div class="frame">
+      <div class="v ms-weak" data-v="weak" style="background:#1a1a1a">
+        <h4>Methodology</h4>
+        <span class="mistake" style="display:block;padding:4px;width:640px">
+          <svg viewBox="0 0 640 360" width="640" height="320" style="opacity:.55">
+            <g fill="none" stroke="#3b4a6b" stroke-width="1">
+              <rect x="270" y="4" width="100" height="16"/><rect x="270" y="30" width="100" height="16"/><polygon points="320,56 370,70 320,84 270,70"/><rect x="120" y="96" width="90" height="14"/><rect x="430" y="96" width="90" height="14"/>
+              <rect x="40" y="122" width="80" height="12"/><rect x="140" y="122" width="80" height="12"/><rect x="240" y="122" width="80" height="12"/><rect x="340" y="122" width="80" height="12"/><rect x="440" y="122" width="80" height="12"/><rect x="540" y="122" width="80" height="12"/>
+              <polygon points="80,146 110,156 80,166 50,156"/><polygon points="180,146 210,156 180,166 150,156"/><polygon points="280,146 310,156 280,166 250,156"/><polygon points="380,146 410,156 380,166 350,156"/><polygon points="480,146 510,156 480,166 450,156"/><polygon points="580,146 610,156 580,166 550,156"/>
+              <rect x="40" y="180" width="80" height="12"/><rect x="140" y="180" width="80" height="12"/><rect x="240" y="180" width="80" height="12"/><rect x="340" y="180" width="80" height="12"/><rect x="440" y="180" width="80" height="12"/><rect x="540" y="180" width="80" height="12"/>
+              <rect x="90" y="210" width="460" height="12"/><rect x="90" y="232" width="460" height="12"/><polygon points="320,254 380,270 320,286 260,270"/><rect x="270" y="300" width="100" height="14"/><rect x="270" y="324" width="100" height="14"/>
+              <path d="M320 20v10M320 46v10M270 70H165v26M370 70h105v26M165 110v12M475 110v12M80 134v12M180 134v12M280 134v12M380 134v12M480 134v12M580 134v12M80 166v14M180 166v14M280 166v14M380 166v14M480 166v14M580 166v14M320 192v18M320 222v10M320 244v10M320 286v14M320 314v10"/>
+            </g>
+            <g fill="#3b4a6b" font-size="6" font-family="Times New Roman"><text x="290" y="15">START</text><text x="280" y="41">read all sensor value</text><text x="300" y="73">ok?</text></g>
+          </svg></span>
+        <span class="mistake" style="display:inline-block;padding:2px"><p style="font-size:10px">Fig 3.12 System flowchart (copied from report)</p></span>
+        <span class="mistake" style="display:block;padding:2px"><p>We use waterfall, ESP32, fuzzy, Wokwi, Blynk.</p></span>
+      </div>
+      <div class="v ms-best" data-v="best">
+        <div class="tag">Methodology · achieves O1 &amp; O2</div><h4 style="font-size:24px">System overview: sense → decide → act → display</h4>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <div class="bx" style="width:170px"><b>Inputs</b><p style="font-size:13px">pH · Turbidity · TDS<br><span style="color:#7a8ca3">Temp &amp; level: monitor</span></p></div><div class="arrow">→</div>
+          <div class="bx" style="width:210px;border-color:#9fe0d6;background:#effaf8"><b class="accent">ESP32 + Mamdani FIS</b><p style="font-size:13px">Fuzzify → 18 rules → centroid → <b>WQI %</b></p></div><div class="arrow">→</div>
+          <div class="bx" style="width:170px"><b>Actions</b><p style="font-size:13px">Drain pump · servo valve · refill pump</p></div><div class="arrow">→</div>
+          <div class="bx" style="width:150px"><b>Blynk IoT</b><p style="font-size:13px">Readings, WQI, alerts</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;font-size:13px;text-align:center">
+          <div style="background:#dcfce7;border-radius:8px;padding:8px"><b>70–100%</b><br>Normal · no action</div>
+          <div style="background:#fef9c3;border-radius:8px;padding:8px"><b>40–69%</b><br>Medium · small drain</div>
+          <div style="background:#ffedd5;border-radius:8px;padding:8px"><b>20–39%</b><br>High · large exchange</div>
+          <div style="background:#fee2e2;border-radius:8px;padding:8px"><b>&lt; 20%</b><br>Critical · emergency drain</div>
+        </div>
+        <p style="margin-top:12px;font-size:15px"><span class="accent">Why fuzzy?</span> Water quality degrades gradually and parameters overlap; fuzzy rules handle "slightly turbid" better than a hard threshold.</p>
+        <div class="foot"><span>Detailed flowchart → next slide · MF tables → backup</span><span>8</span></div>
+      </div>
+    </div>
+    <div class="wb-notes">
+      <div class="note col" data-v="weak" style="gap:8px"><h3 class="red">What's wrong?</h3>
+        <ol class="mlist"><li><b>Giant flowchart</b> — 30 boxes, unreadable text</li><li><b>Copied figure label</b> — report numbering on a slide</li><li><b>Tool list, no reasoning</b> — no justification, no link to objectives</li></ol></div>
+      <div class="note col" data-v="best" style="gap:10px"><h3 class="green">Why it works</h3>
+        <ul class="clean"><li><span class="material-symbols-rounded">check_circle</span><span class="small">One-glance block diagram first</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Shows the decision logic (WQI bands → action)</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">"Why fuzzy?" answers A2 before they ask</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Detailed flowchart gets its own, readable slide</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-flowchart" data-title="A flowchart examiners can read" data-section="04 · Section by section" data-rubric="A5 C2">
+  <div class="kicker">Section 7 · Flowchart done right</div>
+  <h2 style="font-size:44px;margin-bottom:10px">Big boxes. Few words. <span class="hl">Clear decisions.</span></h2>
+  <div class="row grow" style="gap:40px;align-items:center">
+    <svg viewBox="0 0 900 600" width="900" height="600" class="reveal-up" style="flex:none">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2ee6d6"/></marker></defs>
+      <g font-family="Inter" font-size="20" fill="#eaf2ff" text-anchor="middle">
+        <rect x="350" y="10" width="200" height="50" rx="25" fill="#11294b" stroke="#2ee6d6" stroke-width="2"/><text x="450" y="42">Start</text>
+        <rect x="320" y="95" width="260" height="56" rx="10" fill="#11294b" stroke="#2ee6d6" stroke-width="2"/><text x="450" y="129">Read pH · turbidity · TDS</text>
+        <rect x="320" y="185" width="260" height="56" rx="10" fill="#11294b" stroke="#2ee6d6" stroke-width="2"/><text x="450" y="219">Fuzzy inference → WQI</text>
+        <polygon points="450,275 580,325 450,375 320,325" fill="#173661" stroke="#ffb547" stroke-width="2"/><text x="450" y="331">WQI ≥ 70 %?</text>
+        <rect x="640" y="297" width="230" height="56" rx="10" fill="#0f3b33" stroke="#34d399" stroke-width="2"/><text x="755" y="331">Normal · monitor</text>
+        <rect x="290" y="410" width="320" height="56" rx="10" fill="#3b2a12" stroke="#ffb547" stroke-width="2"/><text x="450" y="444">Drain by level (small → emergency)</text>
+        <rect x="320" y="500" width="260" height="56" rx="10" fill="#11294b" stroke="#2ee6d6" stroke-width="2"/><text x="450" y="534">Refill · update Blynk</text>
+        <g stroke="#2ee6d6" stroke-width="2.5" fill="none" marker-end="url(#ah)"><path d="M450 60v33"/><path d="M450 151v32"/><path d="M450 241v32"/><path d="M580 325h58"/><path d="M450 375v33"/><path d="M450 466v32"/><path d="M320 528H120V123h198"/><path d="M870 325h10v-310H450" stroke-dasharray="6 6" marker-end="none"/></g>
+        <text x="605" y="314" font-size="17" fill="#34d399">Yes</text><text x="472" y="398" font-size="17" fill="#ffb547">No</text><text x="150" y="330" font-size="17" fill="#9fb3c8" transform="rotate(-90 150 330)">loop every cycle</text>
+      </g>
+    </svg>
+    <div class="col grow step" style="gap:14px">
+      <div class="card green"><h3>≤ 10 boxes per slide</h3><p>Split big flowcharts into "main loop" + "sub-process" slides.</p></div>
+      <div class="card green"><h3>Standard symbols</h3><p>Oval start/end · rectangle process · diamond decision with Yes/No.</p></div>
+      <div class="card green"><h3>Walk through it</h3><p>Point and narrate: "First the ESP32 reads… if the WQI is below 70%…"</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-fuzzy-demo" data-title="Explain your core idea interactively" data-section="04 · Section by section" data-rubric="A2 A5 C2">
+  <div class="kicker">Interactive · make your method tangible</div>
+  <h2 style="font-size:44px;margin-bottom:10px">Let the examiner <span class="hl">feel</span> how your system decides</h2>
+  <div class="row grow" id="fuzzyDemo" style="gap:40px;align-items:center">
+    <div class="card" style="width:640px">
+      <div class="calc-row" style="grid-template-columns:140px 1fr 110px"><b class="aqua">pH</b><input type="range" id="fzPh" min="4" max="10" step="0.1" value="7.2"><span id="fzPhV"></span></div>
+      <div class="calc-row" style="grid-template-columns:140px 1fr 110px"><b class="aqua">Turbidity</b><input type="range" id="fzTu" min="0" max="300" step="1" value="56"><span id="fzTuV"></span></div>
+      <div class="calc-row" style="grid-template-columns:140px 1fr 110px"><b class="aqua">TDS</b><input type="range" id="fzTd" min="0" max="1200" step="5" value="309"><span id="fzTdV"></span></div>
+      <p class="tiny muted" style="margin-top:12px">Simplified illustration for this talk, not the project's actual 18-rule base. Starting values: pH 7.20, 55.92 NTU, 309 ppm — the sample input used in the project report (actual result: WQI 55.72%, Medium).</p>
+    </div>
+    <div class="col grow" style="gap:18px">
+      <div class="row" style="align-items:baseline;gap:20px"><span class="muted">WQI</span><span class="big-score" id="fzWqi" style="font-size:96px">–</span><span id="fzSt" style="font-family:var(--font-head);font-weight:700;font-size:40px"></span></div>
+      <div class="gauge"><div class="needle" id="fzNeedle"></div></div>
+      <div class="row tiny muted" style="justify-content:space-between"><span>0 · Critical</span><span>20</span><span>40</span><span>70</span><span>Normal · 100</span></div>
+      <div class="card aqua"><p style="font-size:26px"><span class="material-symbols-rounded" style="vertical-align:-6px;color:var(--aqua)">water_drop</span> Action: <b id="fzAct"></b></p></div>
+      <p class="small muted">A short live demo or video of your Wokwi simulation or Blynk dashboard does the same job.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="slide" id="s-howto-results" data-title="How to: results & discussion" data-section="04 · Section by section" data-rubric="A6">
+  <div class="kicker">Section 8 · Results &amp; discussion · how-to · A6</div>
+  <h2 style="font-size:48px">Every result needs a <span class="hl">"so what?"</span></h2>
+  <div class="flow reveal-up" style="margin:14px 0 26px;justify-content:center">
+    <div class="node"><b>Show</b>Clean table / chart</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node"><b>Explain</b>What does it mean?</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node"><b>Compare</b>Expected? Literature?</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node"><b>Link</b>Which objective is met?</div>
+  </div>
+  <div class="grid-3 step">
+    <div class="card"><h3>FYP1 results are fine</h3><p>Simulation, preliminary tests, MF plots, dashboard mock-ups all count. Say clearly what is FYP1 and what is FYP2.</p></div>
+    <div class="card"><h3>Highlight the key number</h3><p>"16 of 16 test cases matched the expected action" beats a full-page table.</p></div>
+    <div class="card"><h3>Discuss honestly</h3><p>Explain odd results and limitations. Critical discussion is what scores 5.</p></div>
+  </div>
+</section>
+
+<section class="slide wb" id="s-wb-results" data-title="Results: weak vs best" data-section="04 · Section by section" data-rubric="A6 C2">
+  <div class="kicker">Section 8 · Results &amp; discussion</div>
+  <div class="wb-toolbar"><div class="seg"><button class="weak" data-v="weak"><span class="material-symbols-rounded">thumb_down</span>Weak</button><button class="best" data-v="best"><span class="material-symbols-rounded">thumb_up</span>Best</button></div><span class="found-counter">Mistakes found: <b></b></span><button class="btn ghost reveal-all">Reveal all</button></div>
+  <div class="wb-area">
+    <div class="frame">
+      <div class="v ms-weak" data-v="weak" style="background:#202020">
+        <h4>Result</h4>
+        <span class="mistake" style="display:block;padding:4px">
+          <table style="border-collapse:collapse;font-size:7px;color:#3a4a6a;width:620px">
+            <tr><th>TC</th><th>Scenario</th><th>pH</th><th>Turb</th><th>TDS</th><th>Expected</th><th>WQI</th><th>Actual</th><th>Status</th><th>Remark</th></tr>
+            <tr><td>TC1</td><td>Normal</td><td>Neutral</td><td>Clear</td><td>Clean</td><td>Normal</td><td>…</td><td>…</td><td>✓</td><td>…</td></tr><tr><td>TC2</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>✓</td><td>…</td></tr><tr><td>TC3</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>✓</td><td>…</td></tr><tr><td>TC4</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>✓</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>TC16</td><td>Extreme alkaline</td><td>Alkaline</td><td>Moderate</td><td>Clean</td><td>High</td><td>38.72</td><td>High</td><td>✓</td><td>…</td></tr>
+          </table></span>
+        <span class="mistake" style="display:inline-block;padding:4px;margin-top:8px"><div style="width:260px;height:140px;background:conic-gradient(#ff0000 0 10%,#00ff00 10% 35%,#0000ff 35% 85%,#ff00ff 85%);border-radius:50%;opacity:.5"></div></span>
+        <span class="mistake" style="display:block;padding:4px"><p>The result is shown above. The system is working.</p></span>
+      </div>
+      <div class="v ms-best" data-v="best">
+        <div class="tag">Results · achieves O3</div><h4 style="font-size:24px">The fuzzy controller chose the right action in every test</h4>
+        <div style="display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center">
+          <div class="bx" style="text-align:center;border-color:#9fe0d6;background:#effaf8"><div style="font-family:Poppins;font-weight:800;font-size:54px;color:#0e8f86;line-height:1">16/16</div><p style="font-size:14px">test cases matched the expected water-exchange action</p></div>
+          <div>
+            <p style="font-size:15px"><b>Sample case:</b> pH 7.20 · 55.92 NTU · 309 ppm → WQI <b>55.72%</b> → <b>Medium</b> → small drain. Manual calculation and the fuzzy visualizer gave the same value.</p>
+            <p style="font-size:15px;margin-top:8px"><b>Discussion</b></p>
+            <ul style="margin:2px 0 0;padding-left:18px;font-size:14px"><li>Abnormal pH alone pushes the status to <b>High</b>: the rule base treats pH as safety-critical.</li><li>Severe turbidity + polluted TDS → <b>Critical</b>, emergency drain.</li><li>Limitation: simulated inputs only; sensor noise and calibration are tested in FYP2.</li></ul>
+          </div>
+        </div>
+        <div class="foot"><span>Full 16-case table → backup slide</span><span>10</span></div>
+      </div>
+    </div>
+    <div class="wb-notes">
+      <div class="note col" data-v="weak" style="gap:8px"><h3 class="red">What's wrong?</h3>
+        <ol class="mlist"><li><b>Full table dump</b> — 7-pt text nobody can read</li><li><b>Unlabelled pie chart</b> — no legend, no title, clashing colours</li><li><b>"The system is working"</b> — no discussion, no link to objectives</li></ol></div>
+      <div class="note col" data-v="best" style="gap:10px"><h3 class="green">Why it works</h3>
+        <ul class="clean"><li><span class="material-symbols-rounded">check_circle</span><span class="small">Headline result as one big number</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">One worked example the examiner can follow</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Discussion explains <i>why</i> + honest limitation</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Detailed table kept as backup</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIETAL -->
+<section class="slide" id="s-howto-soc" data-title="How to: societal & global issues" data-section="04 · Section by section" data-rubric="B1">
+  <div class="kicker">Section 9 · Societal &amp; global issues · how-to · B1</div>
+  <h2 style="font-size:48px">B1 needs <span class="green">more than SDG logos</span></h2>
+  <div class="grid-4 reveal-up" style="gap:16px">
+    <div class="card"><div class="icon-badge green"><span class="material-symbols-rounded">groups</span></div><h3 style="margin-top:12px">Societal</h3><p>Who benefits? Community, livelihoods, cost.</p></div>
+    <div class="card"><div class="icon-badge red"><span class="material-symbols-rounded">health_and_safety</span></div><h3 style="margin-top:12px">Health &amp; safety</h3><p>Electrical hazards, users, animals, food safety.</p></div>
+    <div class="card"><div class="icon-badge amber"><span class="material-symbols-rounded">gavel</span></div><h3 style="margin-top:12px">Legal &amp; standards</h3><p>Relevant standards and regulations you comply with.</p></div>
+    <div class="card"><div class="icon-badge"><span class="material-symbols-rounded">diversity_3</span></div><h3 style="margin-top:12px">Cultural</h3><p>Language, user habits, local practice.</p></div>
+  </div>
+  <div class="row step" style="gap:18px;margin-top:22px">
+    <div class="card green grow"><h3>Formula for score 5</h3><p><b>Issue</b> → <b>how your design addresses it</b> (mitigation) → <b>standard / regulation</b> → <b>SDG target</b>.</p></div>
+    <div class="card grow"><h3>Put it on its own slide</h3><p>Then the examiner can score B1 without hunting for it.</p></div>
+  </div>
+</section>
+
+<section class="slide wb" id="s-wb-soc" data-title="Societal: weak vs best" data-section="04 · Section by section" data-rubric="B1 C2">
+  <div class="kicker">Section 9 · Societal &amp; global issues</div>
+  <div class="wb-toolbar"><div class="seg"><button class="weak" data-v="weak"><span class="material-symbols-rounded">thumb_down</span>Weak</button><button class="best" data-v="best"><span class="material-symbols-rounded">thumb_up</span>Best</button></div><span class="found-counter">Mistakes found: <b></b></span><button class="btn ghost reveal-all">Reveal all</button></div>
+  <div class="wb-area">
+    <div class="frame">
+      <div class="v ms-weak" data-v="weak" style="background:#14141f;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <h4>SDG</h4>
+        <span class="mistake" style="display:flex;gap:10px;padding:6px">
+          <div style="width:80px;height:80px;background:#d3a029;opacity:.5"></div><div style="width:80px;height:80px;background:#26bde2;opacity:.5"></div><div style="width:80px;height:80px;background:#fd6925;opacity:.5"></div><div style="width:80px;height:80px;background:#bf8b2e;opacity:.5"></div><div style="width:80px;height:80px;background:#3f7e44;opacity:.5"></div><div style="width:80px;height:80px;background:#e5243b;opacity:.5"></div></span>
+        <span class="mistake" style="padding:4px;margin-top:10px"><p>This project supports SDG.</p></span>
+        <span class="mistake" style="padding:4px"><p style="font-size:10px">(no safety, legal, cultural points)</p></span>
+      </div>
+      <div class="v ms-best" data-v="best">
+        <div class="tag">Societal &amp; global issues · B1</div><h4 style="font-size:24px">Designed for people, safety and sustainability</h4>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;color:#24364f">
+          <tr style="background:#e6f4f2"><th style="text-align:left;padding:5px">Issue</th><th style="text-align:left;padding:5px">How FuzzyFishCare addresses it</th></tr>
+          <tr><td style="padding:5px;border-top:1px solid #dbe6f1"><b>Societal</b> · asnaf community farm</td><td style="padding:5px;border-top:1px solid #dbe6f1">Low-cost ESP32 parts; less manual checking</td></tr>
+          <tr><td style="padding:5px;border-top:1px solid #dbe6f1"><b>Safety</b> · electronics near water</td><td style="padding:5px;border-top:1px solid #dbe6f1">Waterproof enclosure (IP-rated, IEC 60529), low-voltage sensors, isolated pump relays</td></tr>
+          <tr><td style="padding:5px;border-top:1px solid #dbe6f1"><b>Health</b> · fish welfare &amp; food quality</td><td style="padding:5px;border-top:1px solid #dbe6f1">Early detection of poor water reduces stress and disease risk</td></tr>
+          <tr><td style="padding:5px;border-top:1px solid #dbe6f1"><b>Legal / data</b></td><td style="padding:5px;border-top:1px solid #dbe6f1">Farm data stays with the owner on the Blynk account; no personal data collected</td></tr>
+          <tr><td style="padding:5px;border-top:1px solid #dbe6f1"><b>Cultural</b> · user habits</td><td style="padding:5px;border-top:1px solid #dbe6f1">Simple status words (Normal → Critical) and phone alerts; can be shown in Bahasa Melayu</td></tr>
+        </table>
+        <div style="display:flex;gap:6px;margin-top:8px;font-size:12px"><span style="background:#d3a029;color:#fff;padding:4px 8px;border-radius:6px"><b>SDG 2</b> Zero hunger</span><span style="background:#26bde2;color:#fff;padding:4px 8px;border-radius:6px"><b>SDG 6</b> Clean water</span><span style="background:#fd6925;color:#fff;padding:4px 8px;border-radius:6px"><b>SDG 9</b> Innovation</span><span style="background:#bf8b2e;color:#fff;padding:4px 8px;border-radius:6px"><b>SDG 12</b> Responsible use</span></div>
+        <div class="foot"><span>FuzzyFishCare · FYP1 Viva</span><span>11</span></div>
+      </div>
+    </div>
+    <div class="wb-notes">
+      <div class="note col" data-v="weak" style="gap:8px"><h3 class="red">What's wrong?</h3>
+        <ol class="mlist"><li><b>Logo wall</b> — six SDGs, none explained</li><li><b>Generic claim</b> — "supports SDG" scores 1–2</li><li><b>Missing B1 areas</b> — safety, legal, cultural absent</li></ol></div>
+      <div class="note col" data-v="best" style="gap:10px"><h3 class="green">Why it works</h3>
+        <ul class="clean"><li><span class="material-symbols-rounded">check_circle</span><span class="small">Covers every B1 area: societal, safety, health, legal, cultural</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Each issue has a design response (mitigation)</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Names a standard, and 4 SDGs with meaning</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="slide wb" id="s-wb-concl" data-title="Conclusion & FYP2: weak vs best" data-section="04 · Section by section" data-rubric="A3 A6 C3">
+  <div class="kicker">Section 10 · Conclusion &amp; FYP2 plan</div>
+  <div class="wb-toolbar"><div class="seg"><button class="weak" data-v="weak"><span class="material-symbols-rounded">thumb_down</span>Weak</button><button class="best" data-v="best"><span class="material-symbols-rounded">thumb_up</span>Best</button></div><span class="found-counter">Mistakes found: <b></b></span><button class="btn ghost reveal-all">Reveal all</button></div>
+  <div class="wb-area">
+    <div class="frame">
+      <div class="v ms-weak" data-v="weak" style="background:#1d1730;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+        <span class="mistake" style="padding:4px"><h4>Conclusion</h4><p>In conclusion, this project is successful and all objectives are achieved.</p></span>
+        <span class="mistake" style="padding:4px;margin-top:10px"><p>Future work: do hardware.</p></span>
+        <span class="mistake" style="padding:6px;margin-top:20px"><p class="loud" style="font-size:40px">THANK YOU!!! ANY QUESTION???</p></span>
+      </div>
+      <div class="v ms-best" data-v="best">
+        <div class="tag">Conclusion &amp; FYP2 plan</div><h4 style="font-size:24px">FYP1 proved the logic — FYP2 will prove the hardware</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div>
+            <div class="bx" style="margin-bottom:6px"><b class="accent">✓ O1</b> Mamdani FIS designed: 3 inputs, 18 rules, 4 WQI levels</div>
+            <div class="bx" style="margin-bottom:6px"><b class="accent">✓ O2</b> ESP32 system simulated in Wokwi + Blynk dashboard</div>
+            <div class="bx"><b class="warn">◐ O3</b> 16/16 simulated cases correct · real-pond test in FYP2</div>
+          </div>
+          <div>
+            <p style="font-size:14px;margin:0 0 6px"><b>FYP2 timeline</b></p>
+            <div style="display:grid;grid-template-columns:120px repeat(6,1fr);gap:3px;font-size:11px;align-items:center">
+              <span></span><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span>
+              <span>Hardware build</span><span style="grid-column:span 2;background:#0e8f86;height:12px;border-radius:4px"></span><span></span><span></span><span></span><span></span>
+              <span>Sensor calibration</span><span></span><span style="grid-column:span 2;background:#22c3ee;height:12px;border-radius:4px"></span><span></span><span></span><span></span>
+              <span>Pond testing</span><span></span><span></span><span></span><span style="grid-column:span 2;background:#ffb547;height:12px;border-radius:4px"></span><span></span>
+              <span>Report &amp; viva</span><span></span><span></span><span></span><span></span><span></span><span style="background:#c2410c;height:12px;border-radius:4px"></span>
+            </div>
+            <p style="font-size:13px;margin-top:8px">Future: add DO &amp; ammonia inputs; adaptive fuzzy tuning.</p>
+          </div>
+        </div>
+        <div class="foot"><span>Thank you · questions welcome</span><span>12</span></div>
+      </div>
+    </div>
+    <div class="wb-notes">
+      <div class="note col" data-v="weak" style="gap:8px"><h3 class="red">What's wrong?</h3>
+        <ol class="mlist"><li><b>Empty claim</b> — "successful" with no evidence per objective</li><li><b>Vague future work</b> — no FYP2 plan or timeline</li><li><b>Shouting ending</b> — caps, exclamation marks, weak last impression</li></ol></div>
+      <div class="note col" data-v="best" style="gap:10px"><h3 class="green">Why it works</h3>
+        <ul class="clean"><li><span class="material-symbols-rounded">check_circle</span><span class="small">Each objective with status and evidence</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Honest "partially achieved" where true</span></li><li><span class="material-symbols-rounded">check_circle</span><span class="small">Concrete FYP2 Gantt shows planning (C1)</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-refs" data-title="References & backup slides" data-section="04 · Section by section" data-rubric="A4 A1">
+  <div class="kicker">Section 11 · References &amp; backup slides</div>
+  <h2 style="font-size:48px">Your <span class="hl">secret weapon</span> for Q&amp;A</h2>
+  <div class="grid-2 grow reveal-up" style="align-items:start">
+    <div class="card"><h3><span class="material-symbols-rounded aqua" style="vertical-align:-5px">menu_book</span> References slide</h3>
+      <ul class="clean"><li><span class="material-symbols-rounded">check</span><span class="small">One consistent style (APA or IEEE) — follow your faculty's guide</span></li><li><span class="material-symbols-rounded">check</span><span class="small">Mostly journals and conference papers, mostly recent (last ~5 years)</span></li><li><span class="material-symbols-rounded">check</span><span class="small">Every citation on your slides appears here</span></li><li><span class="material-symbols-rounded">check</span><span class="small">Two slides is fine: font ≥ 18 pt</span></li></ul></div>
+    <div class="card amber"><h3><span class="material-symbols-rounded amber" style="vertical-align:-5px">inventory_2</span> Backup slides (after "Thank you")</h3>
+      <ul class="clean"><li><span class="material-symbols-rounded" style="color:var(--amber)">check</span><span class="small">Full SoTA / literature table</span></li><li><span class="material-symbols-rounded" style="color:var(--amber)">check</span><span class="small">Membership functions, rule base, manual calculation</span></li><li><span class="material-symbols-rounded" style="color:var(--amber)">check</span><span class="small">Full results table, component specs, circuit diagram</span></li><li><span class="material-symbols-rounded" style="color:var(--amber)">check</span><span class="small">Cost breakdown, Gantt chart, site-visit photos</span></li></ul></div>
+  </div>
+  <div class="card green step"><p style="font-size:23px">"Good question — I have a slide for that." <span class="muted">← the most confident sentence in any viva (A1 · C4).</span></p></div>
+</section>
+
+<!-- =========================================================
+     05 DELIVERY
+     ========================================================= -->
+<section class="slide divider" id="s-div-delivery" data-title="05 · Delivery" data-section="05 · Delivery" data-rubric="C1 C3 C4 C5">
+  <div class="row" style="align-items:center;gap:50px">
+    <div class="num">05</div>
+    <div class="reveal-up"><div class="kicker">Section</div><h2>Delivery skills</h2><p class="lead">Great slides delivered badly still lose marks. <span class="amber">C1 · C3 · C4 · C5</span></p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-voice" data-title="Voice & body language" data-section="05 · Delivery" data-rubric="C1 C4">
+  <div class="kicker">Clarity · C1 &amp; confidence · C4</div>
+  <h2 style="font-size:48px">Your <span class="hl">voice</span> and <span class="hl">body</span> are part of the slides</h2>
+  <div class="grid-2 grow reveal-up">
+    <div class="card"><div class="row" style="gap:14px;align-items:center"><div class="icon-badge"><span class="material-symbols-rounded anim-pulse">mic</span></div><h3>Voice</h3></div>
+      <ul class="clean"><li><span class="material-symbols-rounded">volume_up</span><span class="small"><b>Volume:</b> speak to the person at the back</span></li><li><span class="material-symbols-rounded">speed</span><span class="small"><b>Pace:</b> slower than feels natural; nerves speed you up</span></li><li><span class="material-symbols-rounded">pause_circle</span><span class="small"><b>Pause</b> after key points. Silence is powerful, "erm" is not</span></li><li><span class="material-symbols-rounded">signpost</span><span class="small"><b>Signpost:</b> "Next, my methodology…"</span></li></ul></div>
+    <div class="card"><div class="row" style="gap:14px;align-items:center"><div class="icon-badge green"><span class="material-symbols-rounded anim-bob">accessibility_new</span></div><h3>Body</h3></div>
+      <ul class="clean"><li><span class="material-symbols-rounded" style="color:var(--green)">visibility</span><span class="small"><b>Eye contact</b> with every examiner, not the screen</span></li><li><span class="material-symbols-rounded" style="color:var(--green)">front_hand</span><span class="small"><b>Open hands</b>; point at the diagram when you explain it</span></li><li><span class="material-symbols-rounded" style="color:var(--green)">man</span><span class="small"><b>Stand tall</b>, feet planted, no swaying or pacing</span></li><li><span class="material-symbols-rounded" style="color:var(--green)">sentiment_satisfied</span><span class="small"><b>Smile</b> at the start. It relaxes you and them</span></li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="s-delivery-flip" data-title="Delivery: don't → do" data-section="05 · Delivery" data-rubric="C1 C3 C4 C5">
+  <div class="kicker">Interactive · tap to flip</div>
+  <div class="row" style="justify-content:space-between;align-items:center"><h2 style="font-size:48px;margin:0">Delivery: don't <span class="muted">→</span> <span class="green">do</span></h2><button class="btn" data-flip-all><span class="material-symbols-rounded">flip</span>Flip all</button></div>
+  <div class="grid-4 grow" style="align-content:center;margin-top:16px">
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Read your slides word for word</p></div><div class="face back"><span class="lbl">Do</span><p>Keywords on the slide, explanation from you</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Turn your back to the examiners</p></div><div class="face back"><span class="lbl">Do</span><p>Stand beside the screen, face the panel</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Apologise: "Sorry, my slides are messy…"</p></div><div class="face back"><span class="lbl">Do</span><p>Start strong: "Good morning, my project solves…"</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Rush the last slides because time ran out</p></div><div class="face back"><span class="lbl">Do</span><p>Rehearse with a timer; know what to skip</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Hands in pockets, playing with a pen</p></div><div class="face back"><span class="lbl">Do</span><p>Use a clicker, gesture with purpose</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Memorise a script and panic if you lose it</p></div><div class="face back"><span class="lbl">Do</span><p>Memorise the flow and your first 30 seconds</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Monotone voice for 15 minutes</p></div><div class="face back"><span class="lbl">Do</span><p>Vary pace and stress key numbers</p></div></div></div>
+    <div class="flip"><div class="inner"><div class="face front"><span class="lbl">Don't</span><p>Casual wear, untidy look</p></div><div class="face back"><span class="lbl">Do</span><p>Interview-level attire and grooming (C5)</p></div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-confidence" data-title="Confidence & appearance" data-section="05 · Delivery" data-rubric="C4 C5">
+  <div class="kicker">Self-confidence · C4 &amp; appearance · C5</div>
+  <h2 style="font-size:48px">Nervous is <span class="hl">normal</span>. Unprepared is optional.</h2>
+  <div class="row grow" style="gap:30px;align-items:stretch">
+    <div class="col grow reveal-up" style="gap:14px">
+      <div class="card"><h3><span class="material-symbols-rounded aqua" style="vertical-align:-5px">self_improvement</span> Before you walk in</h3><p>Slow breathing: in for 4, hold 4, out for 6. Shoulders down. Water nearby.</p></div>
+      <div class="card"><h3><span class="material-symbols-rounded aqua" style="vertical-align:-5px">repeat</span> Rehearse for real</h3><p>Present to friends or record yourself. Ask them to fire questions at you.</p></div>
+      <div class="card"><h3><span class="material-symbols-rounded aqua" style="vertical-align:-5px">psychology_alt</span> Reframe</h3><p>Examiners are not enemies. They want to see what you know. You know your project best.</p></div>
+    </div>
+    <div class="card amber step" style="width:560px"><h3><span class="material-symbols-rounded amber" style="vertical-align:-5px">checkroom</span> Professional appearance</h3>
+      <ul class="clean"><li><span class="material-symbols-rounded" style="color:var(--amber)">check</span><span class="small">Formal or smart-formal: shirt, slacks or baju kurung / baju Melayu, neat shoes</span></li><li><span class="material-symbols-rounded" style="color:var(--amber)">check</span><span class="small">Tidy hair, ironed clothes, minimal accessories</span></li><li><span class="material-symbols-rounded" style="color:var(--amber)">check</span><span class="small">Comfortable enough to stand for 30 minutes</span></li><li><span class="material-symbols-rounded" style="color:var(--amber)">check</span><span class="small">Phone silent, ID or matric card ready</span></li></ul>
+      <p class="small muted" style="margin-top:10px">Follow your faculty's dress code if one is announced.</p></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     06 Q&A
+     ========================================================= -->
+<section class="slide divider" id="s-div-qa" data-title="06 · Q&A" data-section="06 · Q&A" data-rubric="A1 A2 C6">
+  <div class="row" style="align-items:center;gap:50px">
+    <div class="num">06</div>
+    <div class="reveal-up"><div class="kicker">Section</div><h2>Mastering Q&amp;A</h2><p class="lead">A1 alone is worth <b class="aqua">10 rubric points</b>. Q&amp;A is where top marks are won.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-qa-types" data-title="Question types & the LEAP method" data-section="06 · Q&A" data-rubric="A1 A2">
+  <div class="kicker">Answering questions · A1 &amp; A2</div>
+  <h2 style="font-size:46px">Know the question types. Answer with <span class="hl">LEAP</span>.</h2>
+  <div class="row grow" style="gap:30px;align-items:center">
+    <div class="col reveal-up" style="width:560px;gap:10px">
+      <div class="card" style="padding:14px 20px"><b class="aqua">Clarify</b> <span class="small">"What do you mean by WQI?"</span></div>
+      <div class="card" style="padding:14px 20px"><b class="aqua">Justify</b> <span class="small">"Why fuzzy logic, not machine learning?"</span></div>
+      <div class="card" style="padding:14px 20px"><b class="aqua">What if</b> <span class="small">"What if the pH sensor fails?"</span></div>
+      <div class="card" style="padding:14px 20px"><b class="aqua">Weakness</b> <span class="small">"What is the main limitation?"</span></div>
+      <div class="card" style="padding:14px 20px"><b class="aqua">Future</b> <span class="small">"How will you validate this in FYP2?"</span></div>
+    </div>
+    <div class="grid-2 grow step" style="gap:14px">
+      <div class="card aqua"><h3 style="font-size:40px" class="aqua">L</h3><h3>Listen</h3><p>Let them finish. Don't interrupt.</p></div>
+      <div class="card amber"><h3 style="font-size:40px" class="amber">E</h3><h3>Evaluate</h3><p>Pause 2 seconds. Rephrase if unsure: "Do you mean…?"</p></div>
+      <div class="card green"><h3 style="font-size:40px" class="green">A</h3><h3>Answer</h3><p>Direct answer first, in one sentence.</p></div>
+      <div class="card" style="border-color:var(--violet)"><h3 style="font-size:40px;color:var(--violet)">P</h3><h3>Prove</h3><p>Back it up: data, a backup slide, a reference.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-qa-tough" data-title="Tough moments & feedback" data-section="06 · Q&A" data-rubric="A1 C4 C6">
+  <div class="kicker">When it gets tough · C6 adaptability &amp; feedback</div>
+  <h2 style="font-size:46px">Three tough moments, <span class="hl">three scripts</span></h2>
+  <div class="grid-3 grow reveal-up" style="align-content:center">
+    <div class="card"><div class="icon-badge amber"><span class="material-symbols-rounded">help</span></div><h3 style="margin-top:14px">You don't know</h3><p>"I'm not certain, but based on ___, I would expect ___. I will verify this in FYP2."</p><p class="small red" style="margin-top:10px">Never bluff. Examiners can tell.</p></div>
+    <div class="card"><div class="icon-badge red"><span class="material-symbols-rounded">feedback</span></div><h3 style="margin-top:14px">Critical feedback</h3><p>"Thank you, that's a good point. I will add ___ to my FYP2 plan."</p><p class="small red" style="margin-top:10px">Don't argue or get defensive.</p></div>
+    <div class="card"><div class="icon-badge"><span class="material-symbols-rounded">replay</span></div><h3 style="margin-top:14px">Mind goes blank</h3><p>"Could you repeat the question, please?" Take a breath. Go back to your block diagram.</p><p class="small green" style="margin-top:10px">It happens to everyone. Recovery is what counts.</p></div>
+  </div>
+  <div class="card green step"><p style="font-size:22px"><b class="green">C6 score 5:</b> show what you already changed after your supervisor's feedback — "After my supervisor's comment, I added turbidity as a fuzzy input."</p></div>
+</section>
+
+<section class="slide" id="s-spinner" data-title="Examiner question spinner" data-section="06 · Q&A" data-rubric="A1 A2 C4">
+  <div class="kicker">Interactive · volunteer time!</div>
+  <h2 style="font-size:44px;margin-bottom:10px">Spin the <span class="hl">examiner wheel</span></h2>
+  <div class="row grow" style="gap:50px;align-items:center">
+    <div class="wheel-wrap"><div class="wheel-pointer"></div><canvas id="wheel"></canvas><div class="wheel-hub" id="wheelHub">SPIN</div></div>
+    <div class="col grow" style="gap:16px">
+      <div class="card q-card" id="qOut"><div class="muted" style="font-size:26px">Pick a volunteer, spin the wheel, and let them answer in 30 seconds using <b class="aqua">LEAP</b>.</div></div>
+      <button class="btn amber" id="spinBtn" style="align-self:flex-start"><span class="material-symbols-rounded">cyclone</span>Spin again</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     07 TOOLS
+     ========================================================= -->
+<section class="slide divider" id="s-div-tools" data-title="07 · Tools" data-section="07 · Tools" data-rubric="C2">
+  <div class="row" style="align-items:center;gap:50px">
+    <div class="num">07</div>
+    <div class="reveal-up"><div class="kicker">Section</div><h2>Tools for great slides</h2><p class="lead">The tool doesn't make the slide. But the right tool makes it <b class="aqua">faster</b>.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-tools" data-title="Tool comparison" data-section="07 · Tools" data-rubric="C2">
+  <div class="kicker">Pros &amp; cons</div>
+  <h2 style="font-size:46px;margin-bottom:16px">Which tool should you use?</h2>
+  <div class="grid-3 reveal-up" style="gap:16px">
+    <div class="card aqua"><div class="row" style="justify-content:space-between;align-items:center"><h3>Canva</h3><span class="pill green">Recommended</span></div><p class="small"><b class="green">+</b> Beautiful templates, icons, animations, easy to look professional, free for students</p><p class="small" style="margin-top:6px"><b class="red">−</b> Templates can be over-decorated; watch contrast and font size</p></div>
+    <div class="card aqua"><div class="row" style="justify-content:space-between;align-items:center"><h3>NotebookLM</h3><span class="pill green">Recommended</span></div><p class="small"><b class="green">+</b> Upload your report and papers; get summaries, mind maps, visual overviews and outline ideas grounded in your sources</p><p class="small" style="margin-top:6px"><b class="red">−</b> Drafts still need your checking, editing and design</p></div>
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>PowerPoint</h3><span class="pill amber">OK</span></div><p class="small"><b class="green">+</b> Full control, offline, works on any lab PC, Designer suggestions</p><p class="small" style="margin-top:6px"><b class="red">−</b> Default templates look dated; needs more skill to look engaging</p></div>
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>Google Slides</h3><span class="pill amber">OK</span></div><p class="small"><b class="green">+</b> Free, cloud-based, easy to share with your supervisor for comments</p><p class="small" style="margin-top:6px"><b class="red">−</b> Fewer design features and animations</p></div>
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>Gamma</h3><span class="pill">Try it</span></div><p class="small"><b class="green">+</b> AI generates a full styled deck from text in minutes</p><p class="small" style="margin-top:6px"><b class="red">−</b> Generic content; free plan limits; edit heavily</p></div>
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>draw.io</h3><span class="pill">For diagrams</span></div><p class="small"><b class="green">+</b> Free, clean flowcharts and block diagrams; export as high-res PNG/SVG</p><p class="small" style="margin-top:6px"><b class="red">−</b> Diagrams only, not slides</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-workflow" data-title="Recommended workflow & AI rules" data-section="07 · Tools" data-rubric="C2 A4">
+  <div class="kicker">A workflow that works</div>
+  <h2 style="font-size:46px">From report to viva deck in <span class="hl">5 steps</span></h2>
+  <div class="flow reveal-up" style="justify-content:center;margin:10px 0 26px">
+    <div class="node"><b>1 · Digest</b>NotebookLM: key points per chapter</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node"><b>2 · Storyboard</b>One sentence per slide on paper</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node"><b>3 · Diagrams</b>draw.io / Canva, big and clean</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node"><b>4 · Design</b>Canva or PowerPoint template</div><span class="material-symbols-rounded arr anim">east</span>
+    <div class="node"><b>5 · Rehearse</b>Timer + friends + supervisor</div>
+  </div>
+  <div class="grid-3 step">
+    <div class="card red"><h3 class="red">AI rule 1</h3><p>Never let AI invent data, results or references. Check every fact against your report.</p></div>
+    <div class="card amber"><h3 class="amber">AI rule 2</h3><p>You must be able to explain every word on your slides. If AI wrote it and you can't explain it, delete it.</p></div>
+    <div class="card green"><h3 class="green">AI rule 3</h3><p>Follow your faculty's AI-use policy and declare AI help when required.</p></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     08 WRAP-UP
+     ========================================================= -->
+<section class="slide" id="s-dayof" data-title="Viva-day checklist" data-section="08 · Viva-day kit" data-rubric="C3 C4 C5">
+  <div class="kicker">Viva-day kit · tick as you go</div>
+  <h2 style="font-size:46px;margin-bottom:16px">The night before &amp; the morning of</h2>
+  <div class="grid-3 checklist grow" data-key="dayof" style="align-content:start;gap:12px">
+    <div class="col" style="gap:10px"><b class="aqua">Night before</b>
+      <div class="chk"><span class="box"></span>Final slides saved as PPTX <b>and</b> PDF</div>
+      <div class="chk"><span class="box"></span>Copies on USB + cloud + email</div>
+      <div class="chk"><span class="box"></span>Full rehearsal with a timer</div>
+      <div class="chk"><span class="box"></span>Attire ready and ironed</div>
+      <div class="chk"><span class="box"></span>Sleep 7+ hours</div></div>
+    <div class="col" style="gap:10px"><b class="amber">At the venue</b>
+      <div class="chk"><span class="box"></span>Arrive 20–30 minutes early</div>
+      <div class="chk"><span class="box"></span>Test projector, HDMI adapter, clicker</div>
+      <div class="chk"><span class="box"></span>Fonts &amp; videos display correctly</div>
+      <div class="chk"><span class="box"></span>Report / logbook at hand</div>
+      <div class="chk"><span class="box"></span>Water, phone on silent</div></div>
+    <div class="col" style="gap:10px"><b class="green">During the viva</b>
+      <div class="chk"><span class="box"></span>Greet the panel, smile</div>
+      <div class="chk"><span class="box"></span>Strong first 30 seconds</div>
+      <div class="chk"><span class="box"></span>Watch the time checkpoints</div>
+      <div class="chk"><span class="box"></span>LEAP for every question</div>
+      <div class="chk"><span class="box"></span>Thank the examiners at the end</div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-tracker" data-title="Rubric self-check tracker" data-section="08 · Viva-day kit" data-rubric="A1 A2 A3 A4 A5 A6 B1 C1 C2 C3 C4 C5 C6">
+  <div class="kicker">Interactive · rubric self-check</div>
+  <h2 style="font-size:44px;margin-bottom:14px">Is <span class="hl">every criterion</span> in your deck?</h2>
+  <div class="row grow" style="gap:30px;min-height:0">
+    <div class="grid-2 checklist grow" data-key="rubric" style="gap:9px;align-content:start">
+      <div class="chk"><span class="box"></span><span class="code aqua">A1</span>Backup slides ready for likely questions</div>
+      <div class="chk"><span class="box"></span><span class="code aqua">A2</span>Design choices justified with theory</div>
+      <div class="chk"><span class="box"></span><span class="code aqua">A3</span>Problem → objective → scope linked</div>
+      <div class="chk"><span class="box"></span><span class="code aqua">A4</span>SoTA table, key works, gap, &gt;10 refs</div>
+      <div class="chk"><span class="box"></span><span class="code aqua">A5</span>Methodology + readable flowchart</div>
+      <div class="chk"><span class="box"></span><span class="code aqua">A6</span>Results with discussion &amp; limitations</div>
+      <div class="chk"><span class="box"></span><span class="code green">B1</span>Societal, safety, legal, cultural, SDGs</div>
+      <div class="chk"><span class="box"></span><span class="code amber">C1</span>Clear flow, signposts, FYP2 plan</div>
+      <div class="chk"><span class="box"></span><span class="code amber">C2</span>Contrast, 24 pt+, diagrams, consistent</div>
+      <div class="chk"><span class="box"></span><span class="code amber">C3</span>Rehearsed within ±30 s of the slot</div>
+      <div class="chk"><span class="box"></span><span class="code amber">C4</span>First 30 seconds memorised</div>
+      <div class="chk"><span class="box"></span><span class="code amber">C5</span>Professional attire planned</div>
+      <div class="chk"><span class="box"></span><span class="code amber">C6</span>Supervisor feedback applied &amp; shown</div>
+    </div>
+    <div class="col center" style="width:360px;gap:16px">
+      <div class="ring"><svg width="250" height="250"><circle cx="125" cy="125" r="105" fill="none" stroke="#173661" stroke-width="18"/><circle class="arc" cx="125" cy="125" r="105" fill="none" stroke="var(--amber)" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 660" style="transition:stroke-dasharray .5s"/></svg><div class="rv"><b>0%</b><span class="muted">0 of 13</span></div></div>
+      <div class="qr-box" style="padding:10px"><div data-qr="checklist.html" style="width:140px;height:140px"></div></div>
+      <div class="tiny muted" style="text-align:center">Scan to get this checklist on your phone<br><span data-qr-label></span></div>
+      <button class="btn ghost" data-reset><span class="material-symbols-rounded">restart_alt</span>Reset</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-poll-takeaway" data-title="Live poll: your one change" data-section="08 · Viva-day kit" data-rubric="C6">
+  <div class="kicker">Live poll · commitment</div>
+  <h2 style="font-size:46px;margin-bottom:18px">One thing you will <span class="hl">change</span> in your viva slides</h2>
+  <div class="row grow poll" data-poll="takeaway" data-duration="60" style="min-height:0">
+    <div class="poll-left">
+      <div class="qr-box"></div>
+      <div class="poll-url"></div>
+      <div class="poll-ctrl">
+        <button class="btn solid" data-act="start"><span class="material-symbols-rounded">timer</span><span>Start 1:00</span></button>
+        <button class="btn" data-act="reveal"><span class="material-symbols-rounded">visibility</span><span>Reveal</span></button>
+        <button class="btn amber" data-act="cloud"><span class="material-symbols-rounded">cloud</span><span>Word cloud</span></button>
+        <button class="btn ghost" data-act="reset"><span class="material-symbols-rounded">restart_alt</span><span>New session</span></button>
+      </div>
+    </div>
+    <div class="poll-main">
+      <div class="poll-status"><span class="dot"></span> waiting</div>
+      <div class="poll-count"><div class="muted" style="font-size:26px">answers received</div><div class="num">0</div><div class="cd">1:00</div></div>
+      <div class="poll-wall"></div>
+      <div class="poll-cloud"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-takeaways" data-title="Key takeaways" data-section="08 · Viva-day kit" data-rubric="A3 A4 A5 A6 B1 C2 C3">
+  <div class="kicker">Remember these five</div>
+  <h2 style="margin-bottom:18px">Five things to take home</h2>
+  <div class="col reveal-up" style="gap:12px">
+    <div class="card row" style="align-items:center;gap:22px"><div class="icon-badge"><span class="material-symbols-rounded">fact_check</span></div><p style="font-size:28px;margin:0"><b>Cover every rubric criterion</b> on a visible slide. Not presented = not marked.</p></div>
+    <div class="card row" style="align-items:center;gap:22px"><div class="icon-badge amber"><span class="material-symbols-rounded">link</span></div><p style="font-size:28px;margin:0"><b>Link</b> problem → objective → method → result → conclusion.</p></div>
+    <div class="card row" style="align-items:center;gap:22px"><div class="icon-badge green"><span class="material-symbols-rounded">table_chart</span></div><p style="font-size:28px;margin:0"><b>Group your literature</b> in a SoTA table, highlight 2–3, state the gap.</p></div>
+    <div class="card row" style="align-items:center;gap:22px"><div class="icon-badge red"><span class="material-symbols-rounded">contrast</span></div><p style="font-size:28px;margin:0"><b>High contrast, 24 pt+, diagrams</b> — design for the back row.</p></div>
+    <div class="card row" style="align-items:center;gap:22px"><div class="icon-badge"><span class="material-symbols-rounded">forum</span></div><p style="font-size:28px;margin:0"><b>Rehearse, time it, prepare backup slides</b>, and answer with LEAP.</p></div>
+  </div>
+</section>
+
+<section class="slide title-slide" id="s-thanks" data-title="Thank you" data-section="08 · Viva-day kit">
+  <div class="row" style="align-items:center;gap:70px">
+    <div class="grow reveal-up">
+      <div class="kicker">Thank you · all the best for your viva</div>
+      <h1 style="font-size:88px">Go present like an <span class="hl">engineer</span>.</h1>
+      <div class="col" style="gap:12px;margin-top:20px">
+        <div style="font-family:var(--font-head);font-weight:700;font-size:30px">Mohd Zamri Bin Zahir Ahmad, Ph.D, P.Tech</div>
+        <div class="muted" style="font-size:22px">Senior Lecturer · FKTEN · Universiti Malaysia Perlis</div>
+        <div class="row" style="gap:12px;flex-wrap:wrap;margin-top:6px"><span class="pill"><span class="material-symbols-rounded">mail</span>zamrizahir@unimap.edu.my</span><span class="pill green"><span class="material-symbols-rounded">language</span>fkten.unimap.edu.my</span><span class="pill amber"><span class="material-symbols-rounded">badge</span>zamrizahir88.github.io/cv</span></div>
+      </div>
+      <div style="margin-top:30px"><span class="logo-badge"><img src="assets/unimap-logo.png" alt="Universiti Malaysia Perlis"></span></div>
+    </div>
+    <div class="col center reveal-up" style="gap:20px">
+      <div class="ring-wrap"><img class="speaker-photo" style="width:260px;height:260px" src="assets/speaker.jpg" alt="Speaker"></div>
+      <div class="qr-box" style="padding:12px"><div data-qr="./" style="width:170px;height:170px"></div></div>
+      <div class="tiny muted" style="text-align:center">Scan to revisit this deck<br><span data-qr-label></span></div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
+<!-- chrome -->
+<div id="chrome">
+  <div id="rubricbar"></div><span class="sep"></span><span id="sectionName"></span>
+  <span id="slideNum"></span>
+  <button id="btnPrev" title="Previous (←)"><span class="material-symbols-rounded">chevron_left</span></button>
+  <button id="btnNext" title="Next (→)"><span class="material-symbols-rounded">chevron_right</span></button>
+  <button id="btnOverview" title="Overview (O)"><span class="material-symbols-rounded">grid_view</span></button>
+  <button id="btnTimer" title="Timer (T)"><span class="material-symbols-rounded">timer</span></button>
+  <button id="btnFS" title="Fullscreen (F)"><span class="material-symbols-rounded">fullscreen</span></button>
+  <button id="btnHelp" title="Help (H)"><span class="material-symbols-rounded">help</span></button>
+</div>
+<div id="overview"></div>
+<div id="help"><b>Keyboard</b><br><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>←</kbd> back<br><kbd>O</kbd> overview · <kbd>F</kbd> fullscreen<br><kbd>T</kbd> timer · <kbd>B</kbd> blackout<br><kbd>C</kbd> hide bottom bar · <kbd>Home</kbd>/<kbd>End</kbd></div>
+<div id="blackout"></div>
+<div id="timer"><span class="t">10:00</span><button data-a="5">5</button><button data-a="10">10</button><button data-a="15">15</button><button data-a="start">▶ / ❚❚</button><button data-a="reset">↺</button><button data-a="close">✕</button></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/deck.js"></script>
+<script type="module" src="js/poll-screen.js"></script>
+</body>
+</html>
