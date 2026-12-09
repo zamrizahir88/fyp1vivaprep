@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/deck.css">
 </head>
 <body>
+<script>try{if(localStorage.getItem("vivaprep-theme")==="light")document.body.classList.add("light")}catch(e){}</script>
 <div id="ocean"></div>
 <div id="progress"></div>
 <div id="viewport"><div id="stage">
@@ -57,11 +58,14 @@
       <div class="qr-box"></div>
       <div class="poll-url"></div>
       <div class="poll-ctrl">
-        <button class="btn solid" data-act="start"><span class="material-symbols-rounded">timer</span><span>Start 2:00</span></button>
+        <label class="poll-timeset"><span class="material-symbols-rounded">timer</span><input class="poll-min" type="number" min="0.5" max="30" step="0.5" value="2" aria-label="Minutes"> min</label>
+        <button class="btn solid" data-act="start"><span class="material-symbols-rounded">play_arrow</span><span>Start</span></button>
         <button class="btn" data-act="chart"><span class="material-symbols-rounded">bar_chart</span><span>Confidence</span></button>
+        <button class="btn" data-act="mood"><span class="material-symbols-rounded">mood</span><span>Mood + fears</span></button>
         <button class="btn" data-act="reveal"><span class="material-symbols-rounded">forum</span><span>Fears</span></button>
         <button class="btn amber" data-act="cloud"><span class="material-symbols-rounded">cloud</span><span>Word cloud</span></button>
         <button class="btn ghost" data-act="count"><span class="material-symbols-rounded">tag</span><span>Count</span></button>
+        <button class="btn ghost" data-act="qr"><span class="material-symbols-rounded">qr_code_2</span><span>Hide QR</span></button>
         <button class="btn ghost" data-act="reset"><span class="material-symbols-rounded">restart_alt</span><span>New session</span></button>
       </div>
       <div class="tiny muted" style="text-align:center">Anonymous · scan with your phone camera</div>
@@ -73,11 +77,12 @@
           <div class="col center"><div class="rnum">0</div><div class="muted" style="font-size:24px">ratings</div></div>
           <div class="col center"><div class="num">0</div><div class="muted" style="font-size:24px">fears</div></div>
         </div>
-        <div class="cd">2:00</div><div class="muted small">Results stay hidden until time is up 🤫</div>
+        <div class="cd">2:00</div><div class="hint2"></div><div class="muted small">Results stay hidden until you open them 🤫</div>
       </div>
       <div class="poll-wall"></div>
       <div class="poll-cloud"></div>
       <div class="poll-chart"></div>
+      <div class="poll-mood"></div>
     </div>
   </div>
 </section>
@@ -234,7 +239,7 @@
 <section class="slide" id="s-time" data-title="Time budget" data-section="02 · Structure" data-rubric="C3">
   <div class="kicker">Time management · C3</div>
   <h2 style="font-size:46px">A time budget for a <span class="hl">15-minute</span> slot</h2>
-  <p class="small muted" style="margin-top:-12px">Check your own allotted time with your coordinator and scale these proportions.</p>
+  <p class="small muted" style="margin-top:-8px">Check your own allotted time with your coordinator and scale these proportions.</p>
   <div class="col reveal-up" style="gap:12px;margin-top:10px">
     <div class="row" style="align-items:center;gap:16px"><span style="width:300px">Title · outline · introduction</span><div class="bar grow" style="height:30px"><i style="width:13%;background:var(--aqua)"></i></div><b style="width:80px">2 min</b></div>
     <div class="row" style="align-items:center;gap:16px"><span style="width:300px">Problem · objectives · scope</span><div class="bar grow" style="height:30px"><i style="width:20%;background:var(--amber)"></i></div><b style="width:80px">3 min</b></div>
@@ -539,7 +544,7 @@
   <div class="kicker">Section 7 · Flowchart done right</div>
   <h2 style="font-size:44px;margin-bottom:6px">Every branch shown. <span class="hl">One clear loop.</span></h2>
   <div class="row grow" style="gap:36px;align-items:center;min-height:0">
-    <div class="reveal-up" style="flex:none;height:650px"><svg viewBox="0 0 1030 730" height="650" style="display:block" role="img" aria-label="FuzzyFishCare flowchart with four WQI classes and a loop">
+    <div class="reveal-up" style="flex:none;height:650px"><svg class="fc" viewBox="0 0 1030 730" height="650" style="display:block" role="img" aria-label="FuzzyFishCare flowchart with four WQI classes and a loop">
   <defs><marker id="fah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2ee6d6"/></marker></defs>
   <g stroke="#2ee6d6" stroke-width="2.6" fill="none" marker-end="url(#fah)">
     <path d="M260 56 V82"/><path d="M260 140 V190"/><path d="M260 248 V274"/><path d="M260 332 V356"/>
@@ -760,7 +765,7 @@
 <section class="slide" id="s-refs" data-title="References & backup slides" data-section="04 · Section by section" data-rubric="A4 A1">
   <div class="kicker">Section 11 · References &amp; backup slides</div>
   <h2 style="font-size:48px">Main deck = <span class="hl">summary</span> · Backup = <span class="amber">full detail</span></h2>
-  <p class="lead" style="margin-top:-6px">Present the essentials in the main deck. Keep the full detail after "Thank you", ready to jump to when an examiner asks.</p>
+  <p class="lead" style="margin-top:0">Present the essentials in the main deck. Keep the full detail after "Thank you", ready to jump to when an examiner asks.</p>
   <div class="grid-2 reveal-up" style="align-items:stretch;margin-top:6px">
     <div class="card"><h3><span class="material-symbols-rounded" style="vertical-align:-5px;color:var(--aqua)">menu_book</span> References slide</h3>
       <ul class="clean"><li><span class="material-symbols-rounded">check</span><span class="small">One consistent style (APA or IEEE), as your faculty guide says</span></li><li><span class="material-symbols-rounded">check</span><span class="small">Mostly journals and conference papers from the last ~5 years</span></li><li><span class="material-symbols-rounded">check</span><span class="small">If the list does not fit at a readable size (≥ 18 pt), use <b>two slides</b> rather than shrinking the font</span></li></ul></div>
@@ -1073,11 +1078,14 @@
       <div class="qr-box"></div>
       <div class="poll-url"></div>
       <div class="poll-ctrl">
-        <button class="btn solid" data-act="start"><span class="material-symbols-rounded">timer</span><span>Start 1:30</span></button>
+        <label class="poll-timeset"><span class="material-symbols-rounded">timer</span><input class="poll-min" type="number" min="0.5" max="30" step="0.5" value="1" aria-label="Minutes"> min</label>
+        <button class="btn solid" data-act="start"><span class="material-symbols-rounded">play_arrow</span><span>Start</span></button>
         <button class="btn" data-act="chart"><span class="material-symbols-rounded">bar_chart</span><span>Before / after</span></button>
+        <button class="btn" data-act="mood"><span class="material-symbols-rounded">mood</span><span>Mood + words</span></button>
         <button class="btn" data-act="reveal"><span class="material-symbols-rounded">forum</span><span>Words</span></button>
         <button class="btn amber" data-act="cloud"><span class="material-symbols-rounded">cloud</span><span>Word cloud</span></button>
         <button class="btn ghost" data-act="count"><span class="material-symbols-rounded">tag</span><span>Count</span></button>
+        <button class="btn ghost" data-act="qr"><span class="material-symbols-rounded">qr_code_2</span><span>Hide QR</span></button>
         <button class="btn ghost" data-act="reset"><span class="material-symbols-rounded">restart_alt</span><span>New session</span></button>
       </div>
       <div class="tiny muted" style="text-align:center">Anonymous · scan with your phone camera</div>
@@ -1089,11 +1097,12 @@
           <div class="col center"><div class="rnum">0</div><div class="muted" style="font-size:24px">ratings</div></div>
           <div class="col center"><div class="num">0</div><div class="muted" style="font-size:24px">words</div></div>
         </div>
-        <div class="cd">1:30</div><div class="muted small">Results stay hidden until time is up 🤫</div>
+        <div class="cd">1:00</div><div class="hint2"></div><div class="muted small">Results stay hidden until you open them 🤫</div>
       </div>
       <div class="poll-wall"></div>
       <div class="poll-cloud"></div>
       <div class="poll-chart"></div>
+      <div class="poll-mood"></div>
     </div>
   </div>
 </section>
@@ -1113,19 +1122,24 @@
 <section class="slide title-slide" id="s-thanks" data-title="Thank you" data-section="08 · Viva-day kit">
   <div class="row" style="align-items:center;gap:70px">
     <div class="grow reveal-up">
-      <div class="kicker">Thank you · all the best for your viva</div>
-      <h1 style="font-size:88px">Go present like an <span class="hl">engineer</span>.</h1>
-      <div class="col" style="gap:12px;margin-top:20px">
+      <div><span class="logo-badge"><img src="assets/unimap-logo.png" alt="Universiti Malaysia Perlis"></span></div>
+      <div class="kicker" style="margin-top:30px">Thank you · all the best for your viva</div>
+      <h1 style="font-size:84px">Go present like an <span class="hl">engineer</span>.</h1>
+      <div class="col" style="gap:10px;margin-top:6px">
         <div style="font-family:var(--font-head);font-weight:700;font-size:30px">Mohd Zamri Bin Zahir Ahmad, Ph.D, P.Tech</div>
         <div class="muted" style="font-size:22px">Senior Lecturer · FKTEN · Universiti Malaysia Perlis</div>
-        <div class="row" style="gap:12px;flex-wrap:wrap;margin-top:6px"><span class="pill"><span class="material-symbols-rounded">mail</span>zamrizahir@unimap.edu.my</span><span class="pill green"><span class="material-symbols-rounded">language</span>fkten.unimap.edu.my</span><span class="pill amber"><span class="material-symbols-rounded">badge</span>zamrizahir88.github.io/cv</span></div>
       </div>
-      <div style="margin-top:30px"><span class="logo-badge"><img src="assets/unimap-logo.png" alt="Universiti Malaysia Perlis"></span></div>
+      <div class="row" style="gap:24px;margin-top:26px;align-items:stretch">
+        <div class="col" style="gap:10px;justify-content:center">
+          <span class="pill"><span class="material-symbols-rounded">mail</span>zamrizahir@unimap.edu.my</span>
+          <span class="pill green"><span class="material-symbols-rounded">language</span>fkten.unimap.edu.my</span>
+          <span class="pill amber"><span class="material-symbols-rounded">badge</span>zamrizahir88.github.io/cv</span>
+        </div>
+        <div class="card thanks-qr"><div class="qr-box"><div data-qr="./" style="width:150px;height:150px"></div></div><div><b style="font-family:var(--font-head);font-size:22px">Revisit this deck</b><p class="small muted" style="margin:6px 0 0">Scan with your phone<br><span data-qr-label style="font-size:15px"></span></p></div></div>
+      </div>
     </div>
-    <div class="col center reveal-up" style="gap:20px">
-      <div class="ring-wrap"><img class="speaker-photo" style="width:260px;height:260px" src="assets/speaker.jpg" alt="Speaker"></div>
-      <div class="qr-box" style="padding:12px"><div data-qr="./" style="width:170px;height:170px"></div></div>
-      <div class="tiny muted" style="text-align:center">Scan to revisit this deck<br><span data-qr-label></span></div>
+    <div class="col center reveal-up" style="width:400px;flex:none">
+      <div class="ring-wrap"><img class="speaker-photo" style="width:320px;height:320px" src="assets/speaker.jpg" alt="Speaker"></div>
     </div>
   </div>
 </section>
@@ -1141,11 +1155,12 @@
   <button id="btnOverview" title="Overview (O)"><span class="material-symbols-rounded">grid_view</span></button>
   <button id="btnTimer" title="Countdown timer (T)"><span class="material-symbols-rounded">timer</span></button>
   <button id="btnPresenter" title="Presenter view (P)"><span class="material-symbols-rounded">co_present</span></button>
+  <button id="btnTheme" title="Light / dark theme (L)"><span class="material-symbols-rounded">contrast</span></button>
   <button id="btnFS" title="Fullscreen (F)"><span class="material-symbols-rounded">fullscreen</span></button>
   <button id="btnHelp" title="Help (H)"><span class="material-symbols-rounded">help</span></button>
 </div>
 <div id="overview"></div>
-<div id="help"><b>Keyboard</b><br><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>←</kbd> back<br><kbd>O</kbd> overview · <kbd>F</kbd> fullscreen<br><kbd>T</kbd> countdown timer · <kbd>P</kbd> presenter view<br><kbd>B</kbd> blackout · <kbd>C</kbd> hide bottom bar<br><kbd>R</kbd> reveal all mistakes · <kbd>Home</kbd>/<kbd>End</kbd></div>
+<div id="help"><b>Keyboard</b><br><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>←</kbd> back<br><kbd>O</kbd> overview · <kbd>F</kbd> fullscreen<br><kbd>T</kbd> countdown timer · <kbd>P</kbd> presenter view<br><kbd>L</kbd> light / dark theme<br><kbd>B</kbd> blackout · <kbd>C</kbd> hide bottom bar<br><kbd>R</kbd> reveal all mistakes · <kbd>Home</kbd>/<kbd>End</kbd></div>
 <div id="blackout"></div>
 <div id="timer"><span class="t">--:--</span><input id="timerInput" placeholder="minutes, e.g. 90 or 1:30" aria-label="Countdown length"><button data-a="set">Set</button><button data-a="30">30m</button><button data-a="60">60m</button><button data-a="90">90m</button><button data-a="120">2h</button><button data-a="start">▶ Start</button><button data-a="reset" title="Back to full time">↺</button><button data-a="clear" title="Remove timer">Clear</button><button data-a="close">✕</button></div>
 

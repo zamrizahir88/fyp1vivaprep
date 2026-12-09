@@ -17,6 +17,7 @@ Interactive web slides for the NMK30004 Final Year Project I weekly talk at FKTE
 | `R` | Reveal all mistakes on a weak slide |
 | `B` | Blackout screen |
 | `C` | Hide the bottom bar |
+| `L` | Light / dark theme (also the half-circle button). Test both in the hall and keep the clearer one |
 | `H` | Help |
 
 The bottom bar lights up the rubric criteria (A1–C6) each slide supports.
@@ -38,15 +39,19 @@ Each section slide has three tabs: **How-to → Weak → Best**. `→` moves thr
 Opening poll (slide 2) and closing poll (slide 43).
 
 1. Students scan the QR code and open `poll.html`.
-2. They rate their confidence 1–5 (**once per phone**), then send as many words as they like (fears at the start, feelings at the end).
-3. Press **Start** for the countdown. Results stay hidden and only the counts show.
-4. When time is up, the confidence chart appears. On the closing poll it is a **before / after** chart with the change in average confidence.
-5. **Fears / Words** shows answers as bubbles (click to highlight, double-click to hide). **Word cloud** shows common words.
-6. **New session** (click twice) creates a fresh poll with a new QR code. Use it on both polls before the real talk to clear test answers.
+2. They rate their confidence 1–5 (**once per phone**). The words box unlocks after rating; they can then send as many words as they like (fears at the start, feelings at the end). Each word is tagged with the sender's rating.
+3. Type the poll length in minutes next to **Start**, then press **Start**. Only the counts show while it runs.
+4. When time is up nothing is revealed: the screen says "Time's up!". Open a result yourself when you are ready.
+5. Results:
+   - **Mood + fears / words**: one box, animated emoji with counts on top, the words below (coloured by the sender's mood). Click an emoji to show only those words; click again for all. On the closing poll the divider shows before → after averages.
+   - **Confidence / Before / after**: the rating chart.
+   - **Fears / Words**: bubbles (click to highlight, double-click to hide). **Word cloud**: common words.
+6. **Hide QR** gives the results more room; **Show QR** brings it back.
+7. **New session** (click twice) creates a fresh poll with a new QR code. Use it on both polls before the real talk to clear test answers.
 
 The before/after comparison uses the opening poll id saved in the same browser, so run both polls from the same laptop and browser.
 
-Data lives in Firestore project `fyp1vivaprep`: words in `polls/{pollId}/responses`, ratings in `polls/{pollId}/ratings/{deviceId}`. Rules (`firestore.rules`) allow anyone to add a short answer (max 200 characters) or one rating (1–5) per device, and to read them; nothing can be edited or deleted from the browser. Old data can be deleted in the Firebase console.
+Data lives in Firestore project `fyp1vivaprep`: words in `polls/{pollId}/responses`, ratings in `polls/{pollId}/ratings/{deviceId}`. Rules (`firestore.rules`) allow anyone to add a short answer (max 200 characters, optional mood 1–5) or one rating (1–5) per device, and to read them; nothing can be edited or deleted from the browser. Old data can be deleted in the Firebase console.
 
 ## Files
 

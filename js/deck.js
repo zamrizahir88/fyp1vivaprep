@@ -119,6 +119,7 @@
     else if(k==='c'||k==='C'){ document.body.classList.toggle('clean-mode'); }
     else if(k==='p'||k==='P'){ openPresenter(); }
     else if(k==='r'||k==='R'){ $('.reveal-all', slides[cur])?.click(); }
+    else if(k==='l'||k==='L'){ toggleTheme(); }
   });
   // swipe
   let tx=null;
@@ -153,6 +154,15 @@
   $('#btnTimer')?.addEventListener('click',()=>$('#timer').classList.toggle('open'));
   $('#btnHelp')?.addEventListener('click',()=>$('#help').classList.toggle('open'));
   $('#btnPresenter')?.addEventListener('click',openPresenter);
+  $('#btnTheme')?.addEventListener('click',()=>toggleTheme());
+  function toggleTheme(force){
+    const light = force!==undefined ? force : !document.body.classList.contains('light');
+    document.body.classList.toggle('light', light);
+    try{ localStorage.setItem('vivaprep-theme', light?'light':'dark'); }catch(e){}
+    document.dispatchEvent(new CustomEvent('themechange'));
+  }
+  // keep other windows (presenter previews) in step
+  window.addEventListener('storage', e=>{ if(e.key==='vivaprep-theme'){ document.body.classList.toggle('light', e.newValue==='light'); document.dispatchEvent(new CustomEvent('themechange')); } });
   $('#btnPrev')?.addEventListener('click',prev);
   $('#btnNext')?.addEventListener('click',next);
   // internal links: data-goto="slide-id"

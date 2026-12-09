@@ -36,6 +36,13 @@
   .msg.err{display:flex;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.5)}
   .sent{display:flex;flex-direction:column;gap:6px;margin-top:10px}
   .sent div{background:rgba(5,15,34,.6);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+  .faces button.sel{animation:selPulse 2.4s ease-in-out infinite}
+  @keyframes selPulse{50%{box-shadow:0 0 0 5px rgba(46,230,214,.25)}}
+  .mine{margin-top:10px;font-size:15px;color:var(--muted)} .mine b{color:var(--text);font-size:18px}
+  .card.locked{position:relative}
+  .card.locked form{opacity:.35;pointer-events:none}
+  .lockmsg{display:none;align-items:center;gap:8px;font-size:15px;color:var(--amber);margin:0 0 10px}
+  .card.locked .lockmsg{display:flex}
   footer{margin-top:auto;color:var(--muted);font-size:12px;text-align:center}
 </style>
 </head>
@@ -48,8 +55,9 @@
     <div class="faces" id="faces"></div>
     <div class="msg" id="rm"></div>
   </section>
-  <section class="card">
+  <section class="card locked" id="wcard">
     <h1><span class="num">2</span><span id="wq"></span></h1>
+    <div class="lockmsg"><span class="material-symbols-rounded">arrow_upward</span>Tap your confidence above first, then write here.</div>
     <form id="f">
       <textarea id="t" maxlength="200"></textarea>
       <div class="meta"><span>You can send more than one</span><span id="n">0 / 200</span></div>
@@ -77,9 +85,10 @@ const faces = $('faces');
 faces.innerHTML = RATING_FACES.map(f => `<button type="button" data-v="${f.v}"><span class="e">${f.e}</span>${f.l}</button>`).join('');
 const ratedKey = 'vivaprep-rated-' + pollId;
 function markRated(v){
-  faces.classList.add('done');
+  faces.classList.add('done'); $('wcard').classList.remove('locked');
+  const f = RATING_FACES.find(x => x.v === +v);
   faces.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.toggle('sel', +b.dataset.v === +v); });
-  msg($('rm'), 'ok', '<span class="material-symbols-rounded" style="color:var(--green)">check_circle</span> Thanks! Your rating is in. Only one rating per phone.');
+  msg($('rm'), 'ok', '<span class="material-symbols-rounded" style="color:var(--green)">check_circle</span> Thanks! Your rating is in. Only one rating per phone.' + (f ? '<div class="mine">Your rating: <b>' + f.e + ' ' + f.l + '</b></div>' : ''));
 }
 if (localStorage.getItem(ratedKey)) markRated(localStorage.getItem(ratedKey));
 if (!valid) { msg($('m'), 'err', 'This poll link is incomplete. Please scan the QR code on the screen again.'); $('b').disabled = true; }
@@ -104,7 +113,7 @@ faces.addEventListener('click', async e => {
     await setDoc(doc(db, 'polls', pollId, 'ratings', deviceId()), { rating: v, createdAt: serverTimestamp() });
     localStorage.setItem(ratedKey, v); markRated(v);
   } catch (err) {
-    if (err.code === 'permission-denied') { localStorage.setItem(ratedKey, v); faces.classList.add('done'); msg($('rm'), 'ok', 'You have already rated on this phone 👍'); }
+    if (err.code === 'permission-denied') { localStorage.setItem(ratedKey, v); markRated(v); msg($('rm'), 'ok', 'You have already rated on this phone 👍'); }
     else { faces.querySelectorAll('button').forEach(x => x.disabled = false); msg($('rm'), 'err', 'Could not send (' + (err.code || 'network') + '). Try again.'); }
   }
 });
@@ -118,7 +127,10 @@ $('f').addEventListener('submit', async e => {
   $('b').disabled = true;
   try {
     const { db, collection, addDoc, serverTimestamp } = await firebase();
-    await addDoc(collection(db, 'polls', pollId, 'responses'), { text, createdAt: serverTimestamp() });
+    const mood = parseInt(localStorage.getItem(ratedKey), 10);
+    const data = { text, createdAt: serverTimestamp() };
+    if (mood >= 1 && mood <= 5) data.mood = mood;
+    await addDoc(collection(db, 'polls', pollId, 'responses'), data);
     last = Date.now();
     msg($('m'), 'ok', '<span class="material-symbols-rounded" style="color:var(--green)">check_circle</span> Sent! Watch the big screen. You can send another.');
     const d = document.createElement('div'); d.textContent = text; $('s').prepend(d);

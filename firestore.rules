@@ -1,7 +1,8 @@
 rules_version = '2';
 
 // fyp1vivaprep live poll.
-// Students (no login) may ADD short answers (many) and ONE confidence rating (1-5) per
+// Students (no login) may ADD short answers (many, each may carry the sender's mood 1-5)
+// and ONE confidence rating (1-5) per
 // device to a poll, and everyone may READ them.
 // Nobody can edit or delete from the browser; clear old answers in the Firebase console.
 service cloud.firestore {
@@ -10,7 +11,11 @@ service cloud.firestore {
     match /polls/{pollId}/responses/{responseId} {
       allow read: if pollId.matches('^[a-z0-9-]{1,40}$');
       allow create: if pollId.matches('^[a-z0-9-]{1,40}$')
-        && request.resource.data.keys().hasOnly(['text', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['text', 'createdAt', 'mood'])
+        && (!('mood' in request.resource.data)
+            || (request.resource.data.mood is int
+                && request.resource.data.mood >= 1
+                && request.resource.data.mood <= 5))
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
         && request.resource.data.text.size() <= 200

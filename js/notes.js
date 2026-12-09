@@ -5,11 +5,13 @@ window.SPEAKER_NOTES = {
   's-title': { t: 0, d: 2, n: [
     'Welcome. Introduce yourself in one breath: Senior Lecturer, FKTEN.',
     'Today is not about their project content. It is about how to SHOW it so examiners can give the marks they have earned.',
-    'Ask them to take out their phones for the poll on the next slide.'] },
+    'Ask them to take out their phones for the poll on the next slide.',
+    'Before starting (hall test): open slide 14 (contrast) and press L to compare light and dark on the real projector; keep whichever reads better from the back row.'] },
   's-poll-start': { t: 2, d: 5, n: [
     'Ask them to scan the QR, rate confidence once, then type as many fears as they like.',
-    'Press Start (2:00). Results stay hidden until time is up, then it shows the confidence chart.',
-    'Click Fears for the bubble wall, Word cloud for common words. Read 3–4 fears aloud and promise to answer them today.',
+    'Set the minutes (default 2) and press Start. Results stay hidden; when time is up, open them yourself.',
+    'Mood + fears: emoji counts on top, fears below (QR folds away; Show QR brings it back). Click an emoji to see only that group\'s fears.',
+    'Confidence = chart, Fears = bubble wall, Word cloud = common words. Read 3–4 fears aloud and promise to answer them today.',
     'The confidence average is the "before" score; we compare at the end.'] },
   's-agenda': { t: 7, d: 2, n: [
     'Eight stops. Point out the rubric bar at the bottom: it lights up the criteria each slide helps them score.',
@@ -147,8 +149,8 @@ window.SPEAKER_NOTES = {
     'Reset clears the ticks on this screen.'] },
   's-poll-end': { t: 114, d: 3, n: [
     'Same phones, new QR. Rate confidence again, then words for how they feel now.',
-    'Start 1:30; it then shows Before / after with the change in average.',
-    'Click Words or Word cloud for the feelings.'] },
+    'Set minutes and press Start. When time is up, open Before / after (change in average) or Mood + words.',
+    'Words or Word cloud for the feelings.'] },
   's-takeaways': { t: 117, d: 2, n: [
     'Five things: every criterion visible; link P → O → method → result → conclusion; SoTA table + gap; design for the back row; rehearse + backup + LEAP.'] },
   's-thanks': { t: 119, d: 1, n: [

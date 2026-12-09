@@ -38,12 +38,14 @@ function onRatings(name, fn){ (ratingListeners[name] = ratingListeners[name] || 
 $$('.poll').forEach(el => {
   const name = el.dataset.poll;
   const compare = el.dataset.compare || '';
-  const dur = parseInt(el.dataset.duration || '90', 10);
+  let dur = parseInt(el.dataset.duration || '90', 10);
+  const minIn = $('.poll-min', el), hintEl = $('.poll-count .hint2', el);
   let pollId = pollIdFor(name);
 
   const qrBox = $('.qr-box', el), urlEl = $('.poll-url', el);
   const numEl = $('.poll-count .num', el), rnumEl = $('.poll-count .rnum', el), cdEl = $('.poll-count .cd', el), countWrap = $('.poll-count', el);
-  const wall = $('.poll-wall', el), cloud = $('.poll-cloud', el), chart = $('.poll-chart', el), status = $('.poll-status', el);
+  const wall = $('.poll-wall', el), cloud = $('.poll-cloud', el), chart = $('.poll-chart', el), mood = $('.poll-mood', el), status = $('.poll-status', el);
+  let moodFilter = 0, scrollTimer = null;
   let docs = [], ratings = [], unsubs = null, left = dur, timer = null, mode = 'count', placed = [], shownIds = new Set();
 
   function pollUrl(){
@@ -73,11 +75,12 @@ $$('.poll').forEach(el => {
     const myId = pollId;
     unsubs.push(onSnapshot(collection(db, 'polls', pollId, 'responses'), snap => {
       if (myId !== pollId) return;
-      docs = snap.docs.map(d => ({ id: d.id, text: cleanText(d.data().text || ''), t: d.data().createdAt?.toMillis?.() || 0 }))
+      docs = snap.docs.map(d => { const x = d.data(); return { id: d.id, text: cleanText(x.text || ''), mood: Number.isInteger(x.mood) ? x.mood : 0, t: x.createdAt?.toMillis?.() || 0 }; })
                       .filter(d => d.text).sort((a,b) => a.t - b.t);
       numEl.textContent = docs.length; setStatus();
       if (mode === 'wall') addBubbles();
       if (mode === 'cloud') renderCloud();
+      if (mode === 'mood') renderMood();
     }, err => { status.innerHTML = '<span class="dot"></span> offline: ' + err.code; }));
     unsubs.push(onSnapshot(collection(db, 'polls', pollId, 'ratings'), snap => {
       if (myId !== pollId) return;
@@ -85,6 +88,7 @@ $$('.poll').forEach(el => {
       if (rnumEl) rnumEl.textContent = ratings.length; setStatus();
       setRatings(name, ratings);
       if (mode === 'chart') renderChart();
+      if (mode === 'mood') renderMood();
     }, err => { status.innerHTML = '<span class="dot"></span> offline: ' + err.code; }));
   }
   function setMode(m){
@@ -93,19 +97,67 @@ $$('.poll').forEach(el => {
     wall.classList.toggle('show', m === 'wall');
     cloud.classList.toggle('show', m === 'cloud');
     if (chart) chart.classList.toggle('show', m === 'chart');
+    if (mood) mood.classList.toggle('show', m === 'mood');
+    if (m === 'mood') setQR(false);
+    if (m !== 'mood') stopScroll();
     $$('[data-act]', el).forEach(b => b.classList.toggle('on', b.dataset.act === m || (m === 'wall' && b.dataset.act === 'reveal')));
     if (m === 'wall') addBubbles();
     if (m === 'cloud') renderCloud();
     if (m === 'chart') renderChart();
+    if (m === 'mood') renderMood();
   }
   function fmt(s){ return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+  function readDur(){ const v = parseFloat(minIn && minIn.value); if (v > 0) dur = Math.round(Math.min(v, 30) * 60); return dur; }
   function startTimer(){
-    clearInterval(timer); left = dur; cdEl.textContent = fmt(left); setMode('count');
+    clearInterval(timer); left = readDur(); cdEl.textContent = fmt(left); if (hintEl) hintEl.textContent = ''; setMode('count');
     timer = setInterval(() => {
       left--; cdEl.textContent = left > 0 ? fmt(left) : "Time's up!";
-      if (left <= 0) { clearInterval(timer); setTimeout(() => setMode('chart'), 900); }
+      if (left <= 0) { clearInterval(timer); if (hintEl) hintEl.textContent = 'Open a result when you are ready →'; }
     }, 1000);
   }
+  if (minIn) minIn.addEventListener('input', () => { if (!timer || left <= 0) { readDur(); cdEl.textContent = fmt(dur); } });
+  function setQR(show){
+    el.classList.toggle('qr-hidden', !show);
+    const b = $('[data-act="qr"] span:last-child', el); if (b) b.textContent = show ? 'Hide QR' : 'Show QR';
+  }
+  const MOOD_COL = ['#94a3b8','#ef4444','#f97316','#eab308','#22c55e','#06b6d4'];
+  function stopScroll(){ clearInterval(scrollTimer); scrollTimer = null; }
+  function renderMood(){
+    if (!mood) return;
+    const h = [0,0,0,0,0]; ratings.forEach(r => h[r-1]++);
+    const n = ratings.length, max = Math.max(...h);
+    const before = compare ? (ratingStore[compare] || []) : null;
+    const avgTxt = arr => arr.length ? (arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1) : '–';
+    const div = before
+      ? `Before <b>${avgTxt(before)}</b> → after <b>${avgTxt(ratings)}</b> / 5`
+      : `Average confidence <b>${avgTxt(ratings)}</b> / 5 · ${n} rating${n===1?'':'s'}`;
+    const list = moodFilter ? docs.filter(d => d.mood === moodFilter) : docs;
+    const fs = list.length <= 8 ? 26 : list.length <= 16 ? 23 : 20;
+    const top = RATING_FACES.map((f, i) => `<button class="mood-col${h[i] && h[i] === max ? ' top' : ''}${moodFilter === f.v ? ' sel' : ''}" data-mood="${f.v}" title="Show only these answers"><span class="em e${f.v}">${f.e}</span><b>${h[i]}</b><small>${f.l}</small><i><s style="width:${n ? h[i]/n*100 : 0}%;background:${MOOD_COL[f.v]}"></s></i></button>`).join('');
+    const filt = moodFilter ? ` · showing ${RATING_FACES[moodFilter-1].e} only (click again for all)` : (docs.length ? ' · click an emoji to filter' : '');
+    const cards = list.length ? list.map(d => `<div class="mood-card" data-id="${d.id}" style="font-size:${fs}px;border-left-color:${MOOD_COL[d.mood]}"></div>`).join('') : `<div class="mood-empty">${moodFilter ? 'No answers from this group yet' : 'Waiting for answers…'}</div>`;
+    const keepScroll = mood.querySelector('.mood-words')?.scrollTop || 0;
+    mood.classList.toggle('filtering', !!moodFilter);
+    mood.innerHTML = `<div class="mood-top">${top}</div><div class="mood-div"><span>${div}${filt}</span></div><div class="mood-words"><div class="mood-track">${cards}</div></div>`;
+    list.forEach(d => { const c = mood.querySelector(`.mood-card[data-id="${d.id}"]`); if (c) c.textContent = d.text; });
+    const box = mood.querySelector('.mood-words'); box.scrollTop = keepScroll;
+    stopScroll();
+    if (box.scrollHeight > box.clientHeight + 4) {
+      let pause = 60;
+      scrollTimer = setInterval(() => {
+        if (pause > 0) { pause--; return; }
+        box.scrollTop += 1;
+        if (box.scrollTop + box.clientHeight >= box.scrollHeight - 1) { pause = 90; setTimeout(() => { box.scrollTop = 0; }, 2500); }
+      }, 40);
+    }
+  }
+  if (mood) mood.addEventListener('click', e => {
+    const c = e.target.closest('.mood-col');
+    if (c) { const v = +c.dataset.mood; moodFilter = moodFilter === v ? 0 : v; renderMood(); return; }
+    const k = e.target.closest('.mood-card');
+    if (k) { $$('.mood-card.picked', mood).forEach(x => x !== k && x.classList.remove('picked')); k.classList.toggle('picked'); }
+  });
+  if (mood) mood.addEventListener('dblclick', e => { const k = e.target.closest('.mood-card'); if (k) k.remove(); });
   function place(w, h){
     const W = wall.clientWidth - 40, H = wall.clientHeight - 40;
     let best = null, bestOv = Infinity;
@@ -166,7 +218,7 @@ $$('.poll').forEach(el => {
     const lbls = RATING_FACES.map(f => `<div><span class="em">${f.e}</span>${f.l}</div>`).join('');
     chart.innerHTML = `<div class="pc-head">${head}</div><div class="pc-bars">${cols}</div><div class="pc-lbl">${lbls}</div>`;
   }
-  if (compare) onRatings(compare, () => { if (mode === 'chart') renderChart(); });
+  if (compare) onRatings(compare, () => { if (mode === 'chart') renderChart(); if (mode === 'mood') renderMood(); });
 
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
@@ -175,17 +227,19 @@ $$('.poll').forEach(el => {
     else if (a === 'reveal') { clearInterval(timer); setMode('wall'); }
     else if (a === 'cloud') { clearInterval(timer); setMode('cloud'); }
     else if (a === 'chart') { clearInterval(timer); setMode('chart'); }
+    else if (a === 'mood') { clearInterval(timer); setMode('mood'); }
+    else if (a === 'qr') setQR(el.classList.contains('qr-hidden'));
     else if (a === 'count') setMode('count');
     else if (a === 'reset') {
       const lab = b.querySelector('span:last-child');
       if (!b.dataset.confirm) { b.dataset.confirm = '1'; lab.textContent = 'Click again'; setTimeout(() => { delete b.dataset.confirm; lab.textContent = 'New session'; }, 2500); return; }
       delete b.dataset.confirm; lab.textContent = 'New session';
       pollId = makeId(name); localStorage.setItem('vivaprep-poll-' + name, pollId);
-      clearInterval(timer); cdEl.textContent = fmt(dur); renderQR(); listen(); setMode('count');
+      clearInterval(timer); moodFilter = 0; readDur(); cdEl.textContent = fmt(dur); if (hintEl) hintEl.textContent = ''; renderQR(); listen(); setMode('count');
     }
   });
 
-  cdEl.textContent = fmt(dur);
+  readDur(); cdEl.textContent = fmt(dur);
   renderQR();
   // connect when the slide is first shown (and right away if it is the current slide)
   const slide = el.closest('.slide');
