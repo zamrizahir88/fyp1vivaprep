@@ -8,10 +8,38 @@ const FB = 'https://www.gstatic.com/firebasejs/12.6.0/';
 let fbPromise = null;
 function firebase(){
   if (!fbPromise) fbPromise = Promise.all([import(FB + 'firebase-app.js'), import(FB + 'firebase-firestore.js')])
-    .then(([a, f]) => ({ db: f.getFirestore(a.initializeApp(firebaseConfig)), collection: f.collection, onSnapshot: f.onSnapshot }))
+    .then(([a, f]) => { const app = a.initializeApp(firebaseConfig); return { app, db: f.getFirestore(app), ...f }; })
     .catch(e => { fbPromise = null; throw e; });
   return fbPromise;
 }
+// Presenter sign-in (Google). Only this account may list and delete sessions (see firestore.rules).
+const PRESENTER = 'zamrizahir@unimap.edu.my';
+let authPromise = null;
+function auth(){
+  if (!authPromise) authPromise = Promise.all([firebase(), import(FB + 'firebase-auth.js')])
+    .then(([fb, au]) => {
+      const a = au.getAuth(fb.app);
+      return new Promise(res => { const off = au.onAuthStateChanged(a, () => { off(); res({ a, au }); }); });
+    })
+    .catch(e => { authPromise = null; throw e; });
+  return authPromise;
+}
+async function signIn(){
+  const { a, au } = await auth();
+  const p = new au.GoogleAuthProvider(); p.setCustomParameters({ login_hint: PRESENTER, prompt: 'select_account' });
+  await au.signInWithPopup(a, p);
+  return a.currentUser;
+}
+async function signOut(){ const { a, au } = await auth(); await au.signOut(a); }
+// sessions this browser has opened, newest first, so they can be reopened even before signing in
+function history(name){ try { return JSON.parse(localStorage.getItem('vivaprep-poll-history-' + name)) || []; } catch(e){ return []; } }
+function remember(name, id){
+  const h = history(name).filter(x => x.id !== id); h.unshift({ id, t: Date.now() });
+  localStorage.setItem('vivaprep-poll-history-' + name, JSON.stringify(h.slice(0, 40)));
+}
+function forget(name, id){ localStorage.setItem('vivaprep-poll-history-' + name, JSON.stringify(history(name).filter(x => x.id !== id))); }
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const EMBED = new URLSearchParams(location.search).has('embed');
@@ -35,16 +63,19 @@ const ratingListeners = {};       // name -> [fn]
 function setRatings(name, arr){ ratingStore[name] = arr; (ratingListeners[name] || []).forEach(fn => fn()); }
 function onRatings(name, fn){ (ratingListeners[name] = ratingListeners[name] || []).push(fn); }
 
+const ICON = n => `<span class="material-symbols-rounded">${n}</span>`;
 $$('.poll').forEach(el => {
   const name = el.dataset.poll;
+  const WORDS = name === 'start' ? 'fears' : 'words';
   const compare = el.dataset.compare || '';
   let dur = parseInt(el.dataset.duration || '90', 10);
   const minIn = $('.poll-min', el), hintEl = $('.poll-count .hint2', el);
   let pollId = pollIdFor(name);
+  remember(name, pollId);
 
   const qrBox = $('.qr-box', el), urlEl = $('.poll-url', el);
   const numEl = $('.poll-count .num', el), rnumEl = $('.poll-count .rnum', el), cdEl = $('.poll-count .cd', el), countWrap = $('.poll-count', el);
-  const wall = $('.poll-wall', el), cloud = $('.poll-cloud', el), chart = $('.poll-chart', el), mood = $('.poll-mood', el), status = $('.poll-status', el);
+  const sessBox = $('.poll-sessions', el), wall = $('.poll-wall', el), cloud = $('.poll-cloud', el), chart = $('.poll-chart', el), mood = $('.poll-mood', el), status = $('.poll-status', el);
   let moodFilter = 0, scrollTimer = null;
   let docs = [], ratings = [], unsubs = null, left = dur, timer = null, mode = 'count', placed = [], shownIds = new Set();
 
@@ -92,7 +123,7 @@ $$('.poll').forEach(el => {
     }, err => { status.innerHTML = '<span class="dot"></span> offline: ' + err.code; }));
   }
   function setMode(m){
-    mode = m;
+    mode = m; closeSessions();
     countWrap.style.opacity = m === 'count' ? 1 : 0;
     wall.classList.toggle('show', m === 'wall');
     cloud.classList.toggle('show', m === 'cloud');
@@ -234,10 +265,84 @@ $$('.poll').forEach(el => {
       const lab = b.querySelector('span:last-child');
       if (!b.dataset.confirm) { b.dataset.confirm = '1'; lab.textContent = 'Click again'; setTimeout(() => { delete b.dataset.confirm; lab.textContent = 'New session'; }, 2500); return; }
       delete b.dataset.confirm; lab.textContent = 'New session';
-      pollId = makeId(name); localStorage.setItem('vivaprep-poll-' + name, pollId);
-      clearInterval(timer); moodFilter = 0; readDur(); cdEl.textContent = fmt(dur); if (hintEl) hintEl.textContent = ''; renderQR(); listen(); setMode('count');
+      openSession(makeId(name));
+      return;
+    }
+    else if (a === 'sessions') { if (sessBox.classList.contains('show')) closeSessions(); else openSessions(); }
+    else if (a === 'sess-close') closeSessions();
+    else if (a === 'sess-signin') { signIn().then(loadSessions).catch(err => sessMsg('Sign-in did not finish (' + (err.code || err.message) + ').')); }
+    else if (a === 'sess-signout') { signOut().then(loadSessions); }
+    else if (a === 'sess-open') { openSession(b.dataset.id); closeSessions(); }
+    else if (a === 'sess-del') {
+      const lab = b.querySelector('span:last-child');
+      if (!b.dataset.confirm) { b.dataset.confirm = '1'; lab.textContent = 'Click again to delete'; setTimeout(() => { if (b.isConnected) { delete b.dataset.confirm; lab.textContent = 'Delete'; } }, 3000); return; }
+      deleteSession(b.dataset.id, b);
     }
   });
+  function openSession(id){
+      pollId = id; localStorage.setItem('vivaprep-poll-' + name, pollId); remember(name, pollId);
+      clearInterval(timer); moodFilter = 0; readDur(); cdEl.textContent = fmt(dur); if (hintEl) hintEl.textContent = ''; renderQR(); listen(); setMode('count');
+  }
+
+  // ---- Past sessions panel ----
+  let sessRows = [];
+  function sessMsg(t){ const m = $('.sess-msg', sessBox); if (m) m.textContent = t; }
+  function fmtTime(t){ return t ? new Date(t).toLocaleString([], { day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit' }) : 'time unknown'; }
+  function openSessions(){ sessBox.classList.add('show'); el.classList.add('sess-open'); $$('[data-act="sessions"]', el).forEach(x => x.classList.add('on')); loadSessions(); }
+  function closeSessions(){ sessBox.classList.remove('show'); el.classList.remove('sess-open'); $$('[data-act="sessions"]', el).forEach(x => x.classList.remove('on')); }
+  function drawSessions(user, note){
+    const who = user
+      ? `<span class="sess-who">${ICON('verified_user')} Signed in as ${esc(user.email)}</span><button class="btn ghost" data-act="sess-signout">${ICON('logout')}<span>Sign out</span></button>`
+      : `<span class="sess-who muted">Sign in to see every session and delete tests</span><button class="btn solid" data-act="sess-signin">${ICON('login')}<span>Presenter sign-in</span></button>`;
+    const rows = sessRows.map(r => `<div class="sess-row${r.id === pollId ? ' cur' : ''}">
+        <div class="sess-info"><b>${fmtTime(r.t)}</b>${r.id === pollId ? '<span class="sess-cur">on screen</span>' : ''}<span class="sess-id">${esc(r.id)}</span></div>
+        <div class="sess-n">${r.known ? `${r.nr} rating${r.nr===1?'':'s'} · ${r.nw} ${esc(WORDS)}` : 'counts after sign-in'}</div>
+        <div class="sess-act">
+          <button class="btn" data-act="sess-open" data-id="${esc(r.id)}">${ICON('open_in_new')}<span>Open</span></button>
+          ${user ? `<button class="btn ghost danger" data-act="sess-del" data-id="${esc(r.id)}">${ICON('delete')}<span>Delete</span></button>` : ''}
+        </div></div>`).join('') || '<div class="muted" style="padding:20px">No sessions yet.</div>';
+    sessBox.innerHTML = `<div class="sess-head"><h3>${ICON('history')} Past sessions</h3>${who}<button class="btn ghost" data-act="sess-close">${ICON('close')}<span>Close</span></button></div>
+      <div class="sess-msg muted">${note || ''}</div><div class="sess-list">${rows}</div>`;
+  }
+  async function loadSessions(){
+    const local = history(name).map(x => ({ id: x.id, t: x.t, nr: 0, nw: 0, known: false }));
+    sessRows = local; drawSessions(null, 'Loading…');
+    let A;
+    try { A = await auth(); } catch (e) { drawSessions(null, 'Cannot reach Firebase — showing sessions saved on this laptop.'); return; }
+    const user = A.a.currentUser;
+    if (!user) { drawSessions(null, 'Sessions opened on this laptop. Reopen any of them to see its results again.'); return; }
+    try {
+      const { db, collectionGroup, getDocs } = await firebase();
+      const [rs, rt] = await Promise.all([getDocs(collectionGroup(db, 'responses')), getDocs(collectionGroup(db, 'ratings'))]);
+      const map = new Map(local.map(r => [r.id, { ...r, known: true, t: 0, lt: r.t }]));
+      const add = (snap, key) => snap.forEach(d => {
+        const id = d.ref.parent.parent && d.ref.parent.parent.id; if (!id || !id.startsWith(name + '-')) return;
+        const r = map.get(id) || { id, t: 0, nr: 0, nw: 0, known: true };
+        r[key]++; const c = d.data().createdAt?.toMillis?.() || 0; if (c && (!r.t || c < r.t)) r.t = c;
+        map.set(id, r);
+      });
+      add(rs, 'nw'); add(rt, 'nr');
+      sessRows = [...map.values()].map(r => ({ ...r, t: r.t || r.lt || 0 })).sort((x, y) => y.t - x.t);
+      drawSessions(user, 'Every session of this poll. Open one to see its results again; delete the ones that were tests.' + (compare ? ' Before / after compares with the session open on the opening-poll slide.' : ''));
+    } catch (e) {
+      drawSessions(user, e.code === 'permission-denied' ? 'This Google account cannot manage sessions. Sign in as ' + PRESENTER + '.' : 'Could not load sessions (' + (e.code || e.message) + ').');
+    }
+  }
+  async function deleteSession(id, btn){
+    btn.disabled = true; btn.querySelector('span:last-child').textContent = 'Deleting…';
+    try {
+      const { db, collection, getDocs, writeBatch } = await firebase();
+      for (const sub of ['responses', 'ratings']) {
+        const snap = await getDocs(collection(db, 'polls', id, sub));
+        for (let i = 0; i < snap.docs.length; i += 400) {
+          const wb = writeBatch(db); snap.docs.slice(i, i + 400).forEach(d => wb.delete(d.ref)); await wb.commit();
+        }
+      }
+      forget(name, id);
+      if (id === pollId) { openSession(makeId(name)); openSessions(); }
+      else loadSessions();
+    } catch (e) { btn.disabled = false; btn.querySelector('span:last-child').textContent = 'Delete'; sessMsg('Could not delete (' + (e.code || e.message) + ').'); }
+  }
 
   readDur(); cdEl.textContent = fmt(dur);
   renderQR();

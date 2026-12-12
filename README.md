@@ -47,11 +47,12 @@ Opening poll (slide 2) and closing poll (slide 43).
    - **Confidence / Before / after**: the rating chart.
    - **Fears / Words**: bubbles (click to highlight, double-click to hide). **Word cloud**: common words.
 6. **Hide QR** gives the results more room; **Show QR** brings it back.
-7. **New session** (click twice) creates a fresh poll with a new QR code. Use it on both polls before the real talk to clear test answers.
+7. **New session** (click twice) creates a fresh poll with a new QR code. Old answers are kept; reopen them from **Sessions**.
+8. **Sessions** lists earlier sessions of that poll. **Open** shows a session's results again (and its QR, so more answers can come in). Without signing in it lists the sessions opened on this laptop. **Presenter sign-in** (Google, zamrizahir@unimap.edu.my only) lists every session from any laptop with its counts, and adds **Delete** (click twice) to remove a test session's answers and ratings for good. Students never sign in.
 
 The before/after comparison uses the opening poll id saved in the same browser, so run both polls from the same laptop and browser.
 
-Data lives in Firestore project `fyp1vivaprep`: words in `polls/{pollId}/responses`, ratings in `polls/{pollId}/ratings/{deviceId}`. Rules (`firestore.rules`) allow anyone to add a short answer (max 200 characters, optional mood 1–5) or one rating (1–5) per device, and to read them; nothing can be edited or deleted from the browser. Old data can be deleted in the Firebase console.
+Data lives in Firestore project `fyp1vivaprep`: words in `polls/{pollId}/responses`, ratings in `polls/{pollId}/ratings/{deviceId}`. Rules (`firestore.rules`) allow anyone to add a short answer (max 200 characters, optional mood 1–5) or one rating (1–5) per device, and to read them; nothing can be edited, and only the signed-in presenter can list all sessions or delete them.
 
 ## Files
 

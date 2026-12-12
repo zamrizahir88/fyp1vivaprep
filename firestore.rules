@@ -4,9 +4,24 @@ rules_version = '2';
 // Students (no login) may ADD short answers (many, each may carry the sender's mood 1-5)
 // and ONE confidence rating (1-5) per
 // device to a poll, and everyone may READ them.
-// Nobody can edit or delete from the browser; clear old answers in the Firebase console.
+// Nobody can edit answers. Only the presenter (signed in with Google as
+// zamrizahir@unimap.edu.my) can list all sessions and delete them.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function isPresenter() {
+      return request.auth != null
+        && request.auth.token.email == 'zamrizahir@unimap.edu.my'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Presenter only: list every session's answers and ratings (Past sessions panel).
+    match /{path=**}/responses/{responseId} {
+      allow read: if isPresenter();
+    }
+    match /{path=**}/ratings/{deviceId} {
+      allow read: if isPresenter();
+    }
 
     match /polls/{pollId}/responses/{responseId} {
       allow read: if pollId.matches('^[a-z0-9-]{1,40}$');
@@ -20,7 +35,8 @@ service cloud.firestore {
         && request.resource.data.text.size() > 0
         && request.resource.data.text.size() <= 200
         && request.resource.data.createdAt == request.time;
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isPresenter();
     }
 
     // One rating per device: the document id is the phone's random device id, and
@@ -34,7 +50,8 @@ service cloud.firestore {
         && request.resource.data.rating >= 1
         && request.resource.data.rating <= 5
         && request.resource.data.createdAt == request.time;
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isPresenter();
     }
 
     // Everything else stays locked.
